@@ -102,5 +102,5 @@ left over), then try changing a number in the [Monthly Planner](Monthly-Planner)
 ## What next
 
 - Save a few [scenarios](Scenarios-and-Sharing) and compare them.
-- Put a [desktop shortcut](Desktop-Shortcut) on your computer.
+- Put a [desktop shortcut](Desktop-App) on your computer.
 - Read [Privacy and Safety](Privacy-and-Safety).
