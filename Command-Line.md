@@ -1,0 +1,105 @@
+# Command Line
+
+Everything is under one command, `financial_plan`. Run it with `pixi run financial_plan …` from the
+`financial_planner` folder (or directly if installed another way; `python -m financial_planner …`
+also works). `financial_plan --help` and `financial_plan <command> --help` list the options.
+
+## Contents
+
+- [init](#init)
+- [start](#start)
+- [validate](#validate)
+- [inspect-csv](#inspect-csv)
+- [categorize](#categorize)
+- [launcher](#launcher)
+- [pixi tasks](#pixi-tasks)
+
+## init
+
+Create a plan folder.
+
+```bash
+financial_plan init [DIR] [--demo]
+```
+
+| Option | Meaning |
+|---|---|
+| `DIR` | Folder to create (default: the current folder). It may exist but must not already contain `config/`. |
+| `--demo` | Copy the fictional demo plan instead of the blank template. |
+
+## start
+
+Run the app and open the browser.
+
+```bash
+financial_plan start [DIR] [--port 8765] [--no-browser]
+```
+
+| Option | Meaning |
+|---|---|
+| `DIR` | The plan. Without it: the current folder if it's a plan, else the last plan used, else `~/FinancialPlan` (created if missing). |
+| `--port` | Port (default 8765). Use another if 8765 is busy. |
+| `--no-browser` | Don't open a browser. |
+
+The app runs at `http://127.0.0.1:<port>/` until you press **Ctrl+C**. The plan is remembered for
+next time.
+
+## validate
+
+Check the config and CSVs.
+
+```bash
+financial_plan validate [DIR]
+```
+
+Prints the number of partners, children, sources, categories and rules, the transaction count, the
+averaging window and "today", plus warnings (missing files, skipped rows). A config error prints
+where and what, and exits with status 1.
+
+## inspect-csv
+
+Describe a CSV and suggest a `sources` entry.
+
+```bash
+financial_plan inspect-csv FILE [--name NAME] [--skip-rows N] [--delimiter ,]
+```
+
+Prints the row count, columns, sample rows and a suggested YAML entry (date column and format,
+description, amount style and sign, category column). Paste it into `config/sources.yaml` and check
+it. See [Data Sources](Data-Sources).
+
+## categorize
+
+Per-category monthly averages.
+
+```bash
+financial_plan categorize [DIR] [--unmatched]
+```
+
+Prints each category's kind, average, lowest and highest month. `--unmatched` also lists every
+transaction no rule matched (it fell to the default category), which is handy for writing rules.
+
+## launcher
+
+Create a desktop shortcut.
+
+```bash
+financial_plan launcher [--plan-dir DIR] [--desktop FOLDER]
+```
+
+See [Desktop Shortcut](Desktop-Shortcut).
+
+## pixi tasks
+
+From the `financial_planner` folder:
+
+| Task | Runs |
+|---|---|
+| `pixi run demo` | `financial_plan start examples/demo` |
+| `pixi run start` | `financial_plan start` |
+| `pixi run -e dev test` | Python tests |
+| `pixi run -e dev web-test` | Forecast-math tests |
+| `pixi run -e dev web-build` | Type-check and rebuild the web app |
+| `pixi run -e dev web-check` | Type-check only |
+| `pixi run -e dev demo-data` | Regenerate the demo CSVs |
+| `pixi run -e dev test-all` | Both test suites |
