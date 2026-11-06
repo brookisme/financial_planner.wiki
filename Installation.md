@@ -1,26 +1,90 @@
 # Installation
 
-> **On a Mac and don't use the terminal?** Install the [Desktop App](Desktop-App) instead: download,
-> drag to Applications, double-click.
-
 ## Contents
 
-- [What you need](#what-you-need)
-- [Install pixi](#install-pixi)
-- [Get the code](#get-the-code)
-- [Try the demo](#try-the-demo)
-- [Option: a pixi environment inside your plan folder](#option-a-pixi-environment-inside-your-plan-folder)
-- [Without pixi](#without-pixi)
-- [Updating](#updating)
+- [Mac app (no code)](#mac-app-no-code)
+  - [The menu-bar icon](#the-menu-bar-icon)
+  - [Sharing a plan](#sharing-a-plan)
+- [With the terminal](#with-the-terminal)
+  - [What you need](#what-you-need)
+  - [Install pixi](#install-pixi)
+  - [Get the code](#get-the-code)
+  - [Try the demo](#try-the-demo)
+  - [Option: a pixi environment inside your plan folder](#option-a-pixi-environment-inside-your-plan-folder)
+  - [Without pixi](#without-pixi)
+  - [Updating](#updating)
 
-## What you need
+## Mac app (no code)
+
+<img src="assets/app-icon.png" width="88" align="right" alt="Financial Planner app icon">
+
+The easiest way on a Mac: no terminal, no code.
+
+1. Download the app from the [Releases page](https://github.com/brookisme/financial_planner/releases):
+   `FinancialPlanner-macos-arm64.zip` for Apple Silicon (M1 and later) or
+   `FinancialPlanner-macos-x86_64.zip` for Intel. (Not sure? Apple menu › About This Mac: "Apple
+   M…" means Apple Silicon.)
+2. Unzip it and drag **Financial Planner** into **Applications**.
+3. The first time, **right-click** the app › **Open** › **Open**. macOS asks once because the app
+   isn't signed by Apple yet.
+4. The first launch shows "Setting up Financial Planner" for a few minutes (it downloads what it
+   needs; this needs the internet and happens once).
+5. It asks how you'd like to start:
+   - **Start a new plan**: an empty plan in `FinancialPlan` in your home folder.
+   - **Open a plan someone shared with me**: pick the `.zip` they sent you.
+   - **Use a plan folder I already have, or choose where to start one**.
+   - **Try the demo**: a made-up household to look around.
+6. The planner opens in your browser. Next: add your household and bank exports, see the
+   [Quick Start](Quick-Start#4-add-your-household).
+
+### The menu-bar icon
+
+While the app runs, its icon <img src="assets/menu-bar-icon.png" height="16" alt="menu-bar icon">
+sits at the top right of your screen. Click it for:
+
+| Item | What it does |
+|---|---|
+| **Open Financial Planner** | Opens the planner in your browser. |
+| **Plan: …** | Shows which plan folder is open. |
+| **Change Plan Folder…** | Switch to another plan (or turn an empty folder into a new one). |
+| **New Plan…** | Start a new blank plan in a folder you pick. |
+| **Show Plan Folder** | Opens the plan in Finder, e.g. to add CSV files. |
+| **Open Plan File…** | Open a whole plan someone sent you (a `.zip`). |
+| **Save Plan as File…** | Save your whole plan as one `.zip` to send to someone. |
+| **Check for Updates…** | Gets the latest version. |
+| **Quit Financial Planner** | Stops it. |
+
+- Closing the browser tab doesn't stop it; it keeps running in the menu bar.
+- Opening the app again (Applications, Spotlight, the Dock) reuses the running one.
+- **Quit** stops it completely.
+
+### Sharing a plan
+
+To give someone (say, your partner) your whole plan, with settings, CSV data and scenarios:
+
+1. **You:** menu-bar icon › **Save Plan as File…** (or Settings › **Share plan** › **Save plan as
+   a file**). Send the `.zip` by AirDrop or Messages.
+2. **They:** menu-bar icon › **Open Plan File…**, or **Open a plan someone shared with me** on
+   their first launch. If they already have a plan, they choose **Keep Both** or **Replace**
+   (their old plan is kept as a backup folder).
+
+The file contains your real transactions: share it privately. To send just a what-if, use
+**Share** in the Scenarios bar instead ([Scenarios and Sharing](Scenarios-and-Sharing)).
+
+More detail (updating, uninstalling, troubleshooting): [Desktop App](Desktop-App).
+
+## With the terminal
+
+For Windows and Linux, or if you're comfortable with a terminal on a Mac.
+
+### What you need
 
 - macOS, Linux or Windows.
 - [pixi](https://pixi.sh), which installs Python and every dependency for you. Node is **not** needed
   to run the app (only to develop it).
 - A web browser.
 
-## Install pixi
+### Install pixi
 
 Follow the instructions at <https://pixi.sh>. On macOS and Linux it's one line:
 
@@ -30,14 +94,14 @@ curl -fsSL https://pixi.sh/install.sh | bash
 
 Open a new terminal afterwards so the `pixi` command is found.
 
-## Get the code
+### Get the code
 
 ```bash
 git clone https://github.com/brookisme/financial_planner.git
 cd financial_planner
 ```
 
-## Try the demo
+### Try the demo
 
 ```bash
 pixi run demo
@@ -49,7 +113,7 @@ terminal to stop.
 
 Next: [Quick Start](Quick-Start) to make your own plan.
 
-## Option: a pixi environment inside your plan folder
+### Option: a pixi environment inside your plan folder
 
 You can always run commands from the `financial_planner` folder and pass your plan's path
 (`pixi run financial_plan start ~/MyFinancialPlan`). If you'd rather run from inside the plan folder,
@@ -75,7 +139,7 @@ cd ~/MyFinancialPlan
 pixi run financial_plan start
 ```
 
-## Without pixi
+### Without pixi
 
 Any Python 3.11+ works:
 
@@ -84,7 +148,7 @@ pip install /path/to/financial_planner        # or: pip install git+https://gith
 financial_plan start ~/MyFinancialPlan
 ```
 
-## Updating
+### Updating
 
 ```bash
 cd financial_planner
