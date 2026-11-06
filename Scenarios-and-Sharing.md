@@ -14,6 +14,8 @@ them to someone else.
 
 ## The scenarios bar
 
+![The scenarios bar with two saved scenarios](assets/scenarios-bar.png)
+
 | Control | What it does |
 |---|---|
 | **Name box + Save as new** | Saves the current numbers under that name (Enter works too). It becomes a tab. |
@@ -30,6 +32,8 @@ Scenarios are stored in the plan folder (`.financial_planner/state.json`).
 
 ## Compare
 
+![Comparing two scenarios](assets/compare.png)
+
 Pick two scenarios (or **Current settings**) in **Compare … with …**. The second is compared with
 the first; **green is better, red is worse**.
 
@@ -44,7 +48,11 @@ You get three cards (two without children):
 Each card shows **N changes**. Its **Details** button opens a full-width table underneath with every
 result and every changed setting for that section. Open as many as you like.
 
+![Compare details for the retirement card](assets/compare-details.png)
+
 ## Share
+
+![The share panel](assets/share.png)
 
 Each partner (or computer) can keep their own copy of the plan and pass scenarios back and forth.
 
