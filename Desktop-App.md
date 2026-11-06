@@ -1,5 +1,7 @@
 # Desktop App
 
+<img src="assets/app-icon.png" width="88" align="right" alt="Financial Planner app icon">
+
 On a Mac, Financial Planner can run as a regular app: an icon in Applications that opens the
 planner in your browser and lives in the menu bar. No terminal needed.
 
@@ -10,6 +12,7 @@ planner in your browser and lives in the menu bar. No terminal needed.
 - [Everyday use](#everyday-use)
 - [The menu-bar icon](#the-menu-bar-icon)
 - [Opening and closing](#opening-and-closing)
+- [Sharing a plan](#sharing-a-plan)
 - [Updating](#updating)
 - [If you already have the code](#if-you-already-have-the-code)
 - [Uninstalling](#uninstalling)
@@ -47,6 +50,9 @@ Planner") or the Dock (right-click its Dock icon → Options → Keep in Dock).
 
 ## The menu-bar icon
 
+The icon <img src="assets/menu-bar-icon.png" height="16" alt="menu-bar icon"> sits at the top right
+of the screen while the app runs.
+
 | Item | What it does |
 |---|---|
 | **Open Financial Planner** | Opens the planner in your browser. |
@@ -66,6 +72,17 @@ Planner") or the Dock (right-click its Dock icon → Options → Keep in Dock).
   for the next click (like a music app with its window closed).
 - **Quit** from the menu-bar icon (or the Dock) stops it completely. If the app ever crashes or
   is force-quit, the planner stops by itself within a couple of seconds.
+
+## Sharing a plan
+
+1. **Send:** menu-bar icon › **Save Plan as File…** saves one `.zip` (settings, categories and
+   rules, CSV data, planner edits and scenarios). Send it by AirDrop or Messages.
+2. **Open:** menu-bar icon › **Open Plan File…** (or, on a first launch, **Open a plan someone
+   shared with me**). Choose **Keep Both** or **Replace**; replacing keeps the old plan as a
+   backup folder next to it.
+
+The file contains your real transactions, so share it privately. Details:
+[Share the whole plan](Scenarios-and-Sharing#share-the-whole-plan).
 
 ## Updating
 
