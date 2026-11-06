@@ -28,6 +28,8 @@ source.
 
 ## Adding a source in the app
 
+![Editing a data source with column mapping and preview](assets/settings-source-form.png)
+
 **Settings › Data sources › + Add data source**:
 
 1. **Name**: e.g. "Visa card".
