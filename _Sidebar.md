@@ -1,6 +1,7 @@
 ### [🏠 Home](Home)
 
 **Getting started**
+- [Desktop App (Mac, no code)](Desktop-App)
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
 - [Privacy and Safety](Privacy-and-Safety)
@@ -26,6 +27,5 @@
 - [Config Reference](Config-Reference)
 - [How the Numbers Work](How-the-Numbers-Work)
 - [Command Line](Command-Line)
-- [Desktop Shortcut](Desktop-Shortcut)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
 - [Development](Development)
