@@ -92,7 +92,7 @@ Only happens in a development checkout after deleting the built files: `pixi run
 
 **The shortcut doesn't start.**
 Re-create it with `financial_plan launcher` (paths change if you move the code or reinstall pixi).
-See [Desktop Shortcut](Desktop-Shortcut).
+See [Desktop App](Desktop-App).
 
 ## Error messages
 
