@@ -1,5 +1,8 @@
 # Installation
 
+> **On a Mac and don't use the terminal?** Install the [Desktop App](Desktop-App) instead: download,
+> drag to Applications, double-click.
+
 ## Contents
 
 - [What you need](#what-you-need)
