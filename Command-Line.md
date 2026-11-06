@@ -89,7 +89,7 @@ financial_plan launcher [--plan-dir DIR] [--desktop FOLDER]
 
 | System | Creates |
 |---|---|
-| macOS | `~/Applications/Financial Planner.app`: the menu-bar app, using this environment |
+| macOS | `/Applications/Financial Planner.app` (or `~/Applications` if that isn't writable): the menu-bar app, using this environment |
 | Linux / Windows | A `.desktop` / `.bat` shortcut on the Desktop that starts the planner |
 
 `--plan-dir` opens that plan (otherwise the last one used, or the app asks on first launch);
