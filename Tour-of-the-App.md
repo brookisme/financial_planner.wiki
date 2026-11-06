@@ -13,6 +13,8 @@ A one-page map of the screen. Each section has its own page with the details.
 
 ## Layout
 
+![Header, scenarios bar and summary strip](assets/header-strip.png)
+
 From top to bottom:
 
 1. **Header**: title, the data window (e.g. "Jan 25 – Dec 25 data"), section links, **Help** and
