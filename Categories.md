@@ -27,6 +27,8 @@ the purchase; they reduce it.
 
 ## All the fields
 
+![The categories table in Settings](assets/settings-categories.png)
+
 | Field | Default | Applies to | Meaning |
 |---|---|---|---|
 | `name` | (required) | all | Unique name. |
