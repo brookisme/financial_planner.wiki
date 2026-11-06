@@ -14,6 +14,8 @@ college. The section is hidden if the plan has no children.
 
 ## The card
 
+![A child's 529 card](assets/college-card.png)
+
 | Control | Meaning |
 |---|---|
 | **Monthly contribution** | Same number as the child's 529 line in the [planner](Monthly-Planner#savings); change either. |
