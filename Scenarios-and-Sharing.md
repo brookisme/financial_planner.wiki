@@ -9,6 +9,7 @@ them to someone else.
 - [The scenarios bar](#the-scenarios-bar)
 - [Compare](#compare)
 - [Share](#share)
+- [Share the whole plan](#share-the-whole-plan)
 - [Backups](#backups)
 - [How scenarios follow your settings](#how-scenarios-follow-your-settings)
 
@@ -71,6 +72,25 @@ Each partner (or computer) can keep their own copy of the plan and pass scenario
 Codes only contain values that differ from the starting values, so they're short. They contain no
 transactions, but anyone with a code can read the amounts. See
 [Privacy and Safety](Privacy-and-Safety#sharing-scenarios).
+
+## Share the whole plan
+
+Scenario codes carry only the numbers. To give someone **everything** (settings, categories and
+rules, the CSV files, your planner edits and scenarios) so they see exactly what you see:
+
+1. **Send:** Settings › **Share plan** › **Save plan as a file** (or, in the Mac app, menu-bar icon
+   › **Save Plan as File…**). You get one file like `Household Budget 2026-11-06.zip`. Send it by
+   AirDrop or Messages.
+2. **Open:** in the Mac app, menu-bar icon › **Open Plan File…** and pick the file (a new user
+   gets the same option on the first launch). If they already have a plan, they choose **Keep
+   Both** or **Replace** (the old plan is kept as a backup folder next to it). On the command
+   line: `financial_plan import FILE`.
+
+![Settings › Share plan](assets/settings-share.png)
+
+The file contains your real transactions: share it privately. Untick "Include my planner edits and
+saved scenarios" to send only the settings and data. Double-clicking the `.zip` in Finder also
+works: the folder it makes is a plan you can open with **Change Plan Folder…**.
 
 ## Backups
 
