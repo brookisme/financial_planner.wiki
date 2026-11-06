@@ -13,6 +13,7 @@ written.
 - [Data sources](#data-sources)
 - [Categories](#categories)
 - [Categorize](#categorize)
+- [Share plan](#share-plan)
 - [Going back to the budget](#going-back-to-the-budget)
 
 ## How saving works
@@ -98,6 +99,12 @@ used the old name. Details on each column: [Categories](Categories).
 
 The full transaction table and the rule list. See
 [Categorizing and Rules](Categorizing-and-Rules#the-categorize-tab).
+
+## Share plan
+
+Save the whole plan (settings, data and, optionally, your edits and scenarios) as one `.zip` to
+send to someone, and how to open one you received. See
+[Share the whole plan](Scenarios-and-Sharing#share-the-whole-plan).
 
 ## Going back to the budget
 
