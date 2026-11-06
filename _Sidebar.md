@@ -29,3 +29,4 @@
 - [Command Line](Command-Line)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
 - [Development](Development)
+- [Releasing to PyPI](Releasing)
