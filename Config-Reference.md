@@ -45,8 +45,9 @@ for how the files are organized.
 |---|---|---|
 | `title` | `Household Budget` | Page title. |
 | `subtitle` | `''` | Line under the title. |
-| `months` | `12` | Average over the most recent N months of transactions (1–120). |
-| `today` | month after the last transaction | The plan's "now", `YYYY-MM`. Drives ages, graduation timing and projections. |
+| `months` | `12` | Average over N months of transactions (1–120). |
+| `last_month` | month of the newest transaction | Last month of the averaging window, `YYYY-MM`. Set it to leave out a partial month at the end of an export. |
+| `today` | month after the window | The plan's "now", `YYYY-MM`. Drives ages, graduation timing and projections. |
 | `currency_symbol` | `$` | Shown before amounts. |
 
 ## household.partners
