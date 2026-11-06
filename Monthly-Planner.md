@@ -15,6 +15,8 @@ updates immediately.
 
 ## The category table
 
+![The monthly planner](assets/planner.png)
+
 | Column | Meaning |
 |---|---|
 | **Category** | Click the name to open it in [Explore Spending](Explore-Spending). |
@@ -56,6 +58,8 @@ One row per:
 - **investment** account (feeds the investment's balance in [Retirement](Retirement#investments)).
 
 ## Yearly and one-time costs
+
+![Yearly and one-time cost toggles](assets/planner-one-time.png)
 
 Irregular costs (property tax, income tax payments, a big purchase) are kept out of the averages so
 they don't distort the regular budget. Each **one-time** category gets a toggle showing its monthly
