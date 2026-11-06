@@ -66,6 +66,8 @@ Optional, to narrow a rule:
 
 ## The rule dialog
 
+![The rule dialog with a live preview](assets/rule-dialog.png)
+
 Opened by clicking a transaction (in [Settings › Categorize](#the-categorize-tab), or in
 [Explore Spending](Explore-Spending#recategorize-mode) with Recategorize on), or with **New rule**.
 
@@ -84,6 +86,8 @@ Opened by clicking a transaction (in [Settings › Categorize](#the-categorize-t
    an older one for the same transaction.
 
 ## The Categorize tab
+
+![Settings › Categorize](assets/settings-categorize.png)
 
 **Settings › Categorize** has two parts.
 
