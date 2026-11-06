@@ -68,6 +68,10 @@ A [share code or scenario file](Scenarios-and-Sharing) contains your planner amo
 and retirement inputs (not transactions). Anyone with it can read those numbers, so share it like
 you would a spreadsheet of your budget.
 
+A [whole-plan file](Scenarios-and-Sharing#share-the-whole-plan) (`.zip`) contains **everything**,
+including your CSV transactions. Send it only to people you trust, privately (AirDrop, Messages),
+and delete stray copies you no longer need.
+
 ## Using an AI assistant
 
 [Setting up with an AI assistant](Setup-with-an-AI-Assistant) means the assistant reads your CSVs
