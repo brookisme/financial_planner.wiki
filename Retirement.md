@@ -26,6 +26,8 @@ to it shows the year and how many years from now.
 
 ## The income breakdown
 
+![Retirement age slider, income breakdown, chart and table](assets/retirement.png)
+
 For the chosen age:
 
 1. One line per income source, with details (balance at retirement, claiming age…).
@@ -61,6 +63,8 @@ Each has a panel on the right. Untick a panel's checkbox to leave it out (it fad
 
 ### Pensions
 
+![Pension, account and investment panels](assets/retirement-panels.png)
+
 From [Settings › Household](Settings-Editor#household) (`pensions` in the config):
 
 - **Estimates by age** (e.g. 55, 60, 65 from your pension's estimate tool). Ages in between are
@@ -89,6 +93,8 @@ Brokerage / stock accounts from [Settings › Savings & income](Settings-Editor#
   inflation (the money loses buying power).
 
 ### Social Security
+
+![The Social Security panel](assets/retirement-social-security.png)
 
 - **Amount at 67** per partner, in today's dollars. Get real figures from your Social Security
   statement (ssa.gov); the defaults are placeholders.
