@@ -13,6 +13,8 @@ See where the money went: month by month, by merchant and transaction by transac
 
 ## Spending, credits or both
 
+![Mode buttons, category chips and the monthly chart](assets/explore-chart.png)
+
 | Mode | Shows |
 |---|---|
 | **Spending** | Regular and one-time spending (default). |
@@ -49,6 +51,8 @@ name in the [planner](Monthly-Planner) opens it here too, switching modes if nee
 - Up to 400 rows are shown; the count above says how many matched and their total.
 
 ## Recategorize mode
+
+![The transaction list with Recategorize on](assets/explore-transactions.png)
 
 Click **Recategorize** (above the list) to turn editing on. While it's on, clicking a transaction
 opens the [rule dialog](Categorizing-and-Rules#the-rule-dialog), where you can set its category or
