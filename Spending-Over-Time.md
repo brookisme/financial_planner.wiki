@@ -14,6 +14,8 @@ income each year.
 
 ## The yearly chart
 
+![Monthly money in and out, by year](assets/future-chart.png)
+
 35 years starting this year. Each year shows:
 
 - **Blue bar**: spending (living costs, taxes set aside, retiree health insurance).
@@ -31,11 +33,15 @@ Hover a year for the breakdown, everyone's ages and what's left over.
 
 ## The stages table
 
+![The life-stages table](assets/future-stages.png)
+
 One row per life stage: today, each child out of the house (the year after graduating), retired,
 and "all Social Security started" if that's later. Columns: year, ages, living costs, taxes, health
 insurance, savings, total out, income and what's left over.
 
 ## Category changes
+
+![Kids-gone and retired changes by category](assets/future-categories.png)
 
 Every regular category with two editable percentages:
 
