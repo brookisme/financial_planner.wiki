@@ -1,7 +1,10 @@
 # Quick Start
 
-From nothing to your own plan in about half an hour. Already installed? Start at step 1. If not, see
-[Installation](Installation).
+From nothing to your own plan in about half an hour.
+
+> **Using the Mac app?** Its first launch creates the plan folder for you: skip to
+> [step 2](#2-export-your-transactions), then use the menu-bar icon's **Show Plan Folder** to find
+> the `data` folder. Otherwise, install first ([Installation](Installation)) and start at step 1.
 
 ## Contents
 
