@@ -29,10 +29,12 @@ planner in your browser and lives in the menu bar. No terminal needed.
 
 1. A **"Setting up Financial Planner"** message appears while it downloads what it needs (a few
    minutes, once; needs the internet).
-2. It asks **where your plan should live**:
-   - **Use ~/FinancialPlan**: a new, empty plan in your home folder (recommended).
-   - **Choose Folder…**: an existing plan, or an empty folder for a new one.
-   - **Try the Demo**: a fictional household in `~/FinancialPlan-Demo`, to look around.
+2. It asks **how you'd like to start**:
+   - **Start a new plan**: a new, empty plan in `FinancialPlan` in your home folder.
+   - **Open a plan someone shared with me**: pick the `.zip` they sent (see
+     [Share the whole plan](Scenarios-and-Sharing#share-the-whole-plan)).
+   - **Use a plan folder I already have, or choose where to start one**: a folder picker.
+   - **Try the demo**: a fictional household in `~/FinancialPlan-Demo`, to look around.
 3. The planner opens in your browser and the icon appears in the menu bar. Continue with the
    [Quick Start](Quick-Start#4-add-your-household) from "Add your household".
 
@@ -52,6 +54,8 @@ Planner") or the Dock (right-click its Dock icon → Options → Keep in Dock).
 | **Change Plan Folder…** | Open another plan (or turn an empty folder into a new one). |
 | **New Plan…** | Create a new blank plan in a folder you pick. |
 | **Show Plan Folder** | Opens the plan folder in Finder (to add CSV files, for example). |
+| **Open Plan File…** | Open a whole plan someone sent you (a `.zip`); keep both or replace yours (yours is kept as a backup). |
+| **Save Plan as File…** | Save your whole plan as one `.zip` to send to someone. |
 | **Check for Updates…** | Downloads the latest version. |
 | **Quit Financial Planner** | Stops the planner. |
 
