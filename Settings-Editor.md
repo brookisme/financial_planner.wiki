@@ -26,7 +26,11 @@ written.
 
 ## Household
 
+![Settings › Household](assets/settings-household.png)
+
 **Partners**: one card per adult with **Edit** and **Remove** (click twice). **+ Add partner** opens a form:
+
+![The partner form](assets/settings-partner-form.png)
 
 | Field | Notes |
 |---|---|
@@ -79,6 +83,8 @@ One card per source with **Edit** / **Remove**, plus the list of CSV files in `d
 [Data Sources](Data-Sources#adding-a-source-in-the-app).
 
 ## Categories
+
+![Settings › Categories](assets/settings-categories.png)
 
 An editable table of every category: name, kind, group, flexible, kids-gone %, retired %, on by
 default, in retirement, tax, offsets, toggle label and note. **↑** moves a row up (order sets the
