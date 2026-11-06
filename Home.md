@@ -16,6 +16,8 @@ a few settings you enter in the app or in YAML files.
 
 ## What it does
 
+![The app header and the monthly summary strip](assets/header-strip.png)
+
 | Section | Answers |
 |---|---|
 | [Monthly Planner](Monthly-Planner) | What do we spend each month, and what's left over if we change things? |
