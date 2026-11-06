@@ -12,6 +12,7 @@ How the code is organized and how to work on it.
 - [Tests](#tests)
 - [Demo data](#demo-data)
 - [Code style](#code-style)
+- [Releasing](#releasing)
 
 ## Setup
 
@@ -112,3 +113,15 @@ Never commit real data. `.gitignore` refuses CSVs outside the demo and test fixt
 - Python: PEP 8 (100 columns), type hints, Google-style docstrings, module sections in the order
   Imports / Constants / Public / Internal, BSD 3-Clause header.
 - TypeScript: the Google TypeScript style guide, same section order and license header.
+
+## Releasing
+
+Publishing to PyPI (and the desktop app downloads) is a copy-paste checklist on the
+[Releasing](Releasing) page. The short version:
+
+```bash
+pixi run -e dev test-all
+pixi run -e dev publish-test   # TestPyPI
+pixi run -e dev publish        # PyPI
+```
+
