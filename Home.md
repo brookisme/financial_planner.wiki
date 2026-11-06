@@ -45,6 +45,7 @@ Nothing is ever uploaded. See [Privacy and Safety](Privacy-and-Safety).
 
 ## Where to start
 
+- **On a Mac and don't code?** Install the [Desktop App](Desktop-App) and choose "Try the Demo".
 - **Just looking?** [Installation](Installation), then `pixi run demo` for a fictional household.
 - **Setting up your own plan?** Follow the [Quick Start](Quick-Start).
 - **Prefer to be guided?** [Setup with an AI Assistant](Setup-with-an-AI-Assistant).
@@ -65,5 +66,5 @@ Nothing is ever uploaded. See [Privacy and Safety](Privacy-and-Safety).
 [Setup with an AI Assistant](Setup-with-an-AI-Assistant)
 
 **Reference:** [Config Reference](Config-Reference) · [How the Numbers Work](How-the-Numbers-Work) ·
-[Command Line](Command-Line) · [Desktop Shortcut](Desktop-Shortcut) ·
+[Command Line](Command-Line) · [Desktop App](Desktop-App) ·
 [FAQ and Troubleshooting](FAQ-and-Troubleshooting) · [Development](Development)
