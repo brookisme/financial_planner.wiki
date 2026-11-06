@@ -81,13 +81,19 @@ transaction no rule matched (it fell to the default category), which is handy fo
 
 ## launcher
 
-Create a desktop shortcut.
+Create a double-click launcher.
 
 ```bash
 financial_plan launcher [--plan-dir DIR] [--desktop FOLDER]
 ```
 
-See [Desktop Shortcut](Desktop-Shortcut).
+| System | Creates |
+|---|---|
+| macOS | `~/Applications/Financial Planner.app`: the menu-bar app, using this environment |
+| Linux / Windows | A `.desktop` / `.bat` shortcut on the Desktop that starts the planner |
+
+`--plan-dir` opens that plan (otherwise the last one used, or the app asks on first launch);
+`--desktop` puts the launcher in another folder. See [Desktop App](Desktop-App).
 
 ## pixi tasks
 
