@@ -47,6 +47,8 @@ Click the **gear (Settings)** at the top right.
 
 ## 4. Add your household
 
+![Settings › Household](assets/settings-household.png)
+
 **Settings › Household**
 
 - **Add partner** for each adult: age, take-home pay per month, Social Security estimate at 67,
@@ -62,6 +64,8 @@ Details: [Settings Editor](Settings-Editor).
 
 ## 5. Connect your CSVs
 
+![Settings › Data sources](assets/settings-sources.png)
+
 **Settings › Data sources › + Add data source**, once per kind of export:
 
 1. Name it (e.g. "Visa card").
@@ -75,6 +79,8 @@ Details: [Settings Editor](Settings-Editor).
 Details: [Data Sources](Data-Sources).
 
 ## 6. Categorize
+
+![The rule dialog](assets/rule-dialog.png)
 
 **Settings › Categorize** lists every transaction and how it was categorized.
 
