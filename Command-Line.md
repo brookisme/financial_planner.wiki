@@ -11,6 +11,8 @@ also works). `financial_plan --help` and `financial_plan <command> --help` list 
 - [validate](#validate)
 - [inspect-csv](#inspect-csv)
 - [categorize](#categorize)
+- [export](#export)
+- [import](#import)
 - [launcher](#launcher)
 - [pixi tasks](#pixi-tasks)
 
@@ -78,6 +80,29 @@ financial_plan categorize [DIR] [--unmatched]
 
 Prints each category's kind, average, lowest and highest month. `--unmatched` also lists every
 transaction no rule matched (it fell to the default category), which is handy for writing rules.
+
+## export
+
+Pack the whole plan into one `.zip` to share.
+
+```bash
+financial_plan export [DIR] [-o FILE] [--no-state]
+```
+
+Default file name: `<title> <date>.zip` in the current folder. `--no-state` leaves out planner
+edits and saved scenarios.
+
+## import
+
+Unpack a shared plan.
+
+```bash
+financial_plan import FILE [DIR] [--replace]
+```
+
+Default folder: `~/FinancialPlan`, or `~/FinancialPlan 2` if that's already a plan. `--replace`
+replaces an existing plan there; the old one is kept as a backup folder next to it. Only
+`config/`, `data/` and the app state are ever unpacked, and unsafe paths are refused.
 
 ## launcher
 
