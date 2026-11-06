@@ -134,3 +134,5 @@ From the `financial_planner` folder:
 | `pixi run -e dev web-check` | Type-check only |
 | `pixi run -e dev demo-data` | Regenerate the demo CSVs |
 | `pixi run -e dev test-all` | Both test suites |
+| `pixi run -e dev dist-check` | Build the package into `dist/` and check it |
+| `pixi run -e dev publish-test` / `publish` | Upload to TestPyPI / PyPI (see [Releasing](Releasing)) |
