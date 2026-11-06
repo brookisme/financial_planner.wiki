@@ -70,7 +70,7 @@ Menu-bar icon → **Check for Updates…**. When it's done, quit and reopen the 
 ## If you already have the code
 
 With the repository and pixi set up ([Installation](Installation)), one command puts a
-**Financial Planner** app in `~/Applications` that uses your existing environment:
+**Financial Planner** app in `/Applications` that uses your existing environment:
 
 ```bash
 pixi run financial_plan launcher
