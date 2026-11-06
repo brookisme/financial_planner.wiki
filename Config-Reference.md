@@ -44,7 +44,7 @@ for how the files are organized.
 | Field | Default | Meaning |
 |---|---|---|
 | `title` | `Household Budget` | Page title. |
-| `subtitle` | `''` | Line under the title. |
+| `subtitle` | generated | Line under the title. Empty: generated from your data, e.g. "Built from Visa card and Checking (1,204 transactions, Jan 25 – Dec 25). Take-home pay: Partner A (pay stub)." |
 | `months` | `12` | Average over N months of transactions (1–120). |
 | `last_month` | month of the newest transaction | Last month of the averaging window, `YYYY-MM`. Set it to leave out a partial month at the end of an export. |
 | `today` | month after the window | The plan's "now", `YYYY-MM`. Drives ages, graduation timing and projections. |
