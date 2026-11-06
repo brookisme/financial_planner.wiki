@@ -17,8 +17,8 @@ A one-page map of the screen. Each section has its own page with the details.
 
 From top to bottom:
 
-1. **Header**: title, the data window (e.g. "Jan 25 – Dec 25 data"), section links, **Help** and
-   the **gear (Settings)**.
+1. **Header**: title, the data window (e.g. "Jan 25 – Dec 25 data"), section links, **Help**, the
+   **Auto / Light / Dark** switch and the **gear (Settings)**.
 2. **Scenarios bar**: save, switch, compare and share named sets of settings.
 3. **Summary strip**: one month on paper.
 4. **Monthly planner**, **Explore spending**, **College 529s** (only if you have children),
@@ -30,6 +30,7 @@ From top to bottom:
 |---|---|
 | Section links | Jump to a section. |
 | **Help** | Short in-app help (this wiki is the full version). |
+| **Auto / Light / Dark** | Appearance. Auto follows your computer's light/dark setting; a choice is remembered in that browser. |
 | **Settings** (gear) | The [Settings Editor](Settings-Editor) for everything in your config. |
 
 Banners under the header warn about problems: a CSV that couldn't be read, no transactions yet, or
