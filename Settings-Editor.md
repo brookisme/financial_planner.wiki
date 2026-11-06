@@ -61,8 +61,9 @@ Click **Save**.
 
 ## Assumptions
 
-- **Plan**: title, subtitle, months to average (the most recent N months of data), "today"
-  (YYYY-MM; empty = the month after your last transaction), currency symbol.
+- **Plan**: title, subtitle, months to average, the last month to average (YYYY-MM; empty = the
+  month of your newest transaction), "today" (YYYY-MM; empty = the month after the averaging
+  window), currency symbol.
 - **Retirement**: starting retirement age, return, inflation, withdrawal %, tax rate in retirement,
   health insurance after retiring, and the **return & inflation presets** (key, name, return %,
   inflation %).
