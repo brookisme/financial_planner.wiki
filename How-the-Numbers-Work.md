@@ -24,8 +24,8 @@ and [`src/financial_planner/summary.py`](https://github.com/brookisme/financial_
 ## Signs and the data window
 
 - Internally, money **out** is positive and money **in** is negative.
-- The **window** is the last `plan.months` calendar months (12 by default) ending with the newest
-  counted transaction. `ignore` categories don't move the window.
+- The **window** is `plan.months` calendar months (12 by default) ending at `plan.last_month`, or at
+  the newest counted transaction if that isn't set. `ignore` categories don't move the window.
 - **Today** is `plan.today`, or the month after the window.
 
 ## Averages
