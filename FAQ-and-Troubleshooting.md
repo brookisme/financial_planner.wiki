@@ -105,5 +105,5 @@ See [Desktop Shortcut](Desktop-Shortcut).
 | `bad regular expression …` | Fix the `matches` pattern (quote it in YAML). |
 | `category 'X' offsets 'Y', which is not a spending or one_time category` | `offsets` must name a listed spending or one-time category. |
 | `child 'Child 1': unknown school 'uc'` | Use a key from `assumptions.college.schools`. |
-| `today must look like 2026-01` | Use `YYYY-MM`. |
+| `plan.today: must look like 2026-01` | Use `YYYY-MM` (same for `last_month` and `hs_graduation`). |
 | Source warnings | See [Data Sources › Troubleshooting](Data-Sources#troubleshooting). |
