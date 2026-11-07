@@ -96,6 +96,9 @@ Open a new terminal afterwards so the `pixi` command is found.
 
 ### Get the code
 
+Only needed for the pixi tasks below or to work on the code. To just use it, `pip install
+financial-planner` is enough (see [Without pixi](#without-pixi)).
+
 ```bash
 git clone https://github.com/brookisme/financial_planner.git
 cd financial_planner
@@ -129,9 +132,9 @@ platforms = ["osx-arm64", "osx-64", "linux-64", "win-64"]
 python = ">=3.11,<3.14"
 
 [pypi-dependencies]
-financial-planner = { path = "/path/to/financial_planner", editable = true }
-# or straight from GitHub:
-# financial-planner = { git = "https://github.com/brookisme/financial_planner.git" }
+financial-planner = { version = ">=0.1", extras = ["desktop"] }     # from PyPI
+# or a local checkout you're developing:
+# financial-planner = { path = "/path/to/financial_planner", editable = true }
 ```
 
 ```bash
@@ -141,12 +144,16 @@ pixi run financial_plan start
 
 ### Without pixi
 
-Any Python 3.11+ works:
+Any Python 3.11+ works; the package is on [PyPI](https://pypi.org/project/financial-planner/)
+(no git needed):
 
 ```bash
-pip install /path/to/financial_planner        # or: pip install git+https://github.com/brookisme/financial_planner.git
+pip install financial-planner                 # or "financial-planner[desktop]" for the Mac menu-bar app
+financial_plan init ~/MyFinancialPlan
 financial_plan start ~/MyFinancialPlan
 ```
+
+Update later with `pip install -U financial-planner`.
 
 ### Updating
 
