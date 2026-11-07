@@ -56,13 +56,15 @@ of the screen while the app runs.
 | Item | What it does |
 |---|---|
 | **Open Financial Planner** | Opens the planner in your browser. |
+| **Financial Planner 0.x.y** | The version you're running. |
 | **Plan: …** | Which plan folder is open. |
 | **Change Plan Folder…** | Open another plan (or turn an empty folder into a new one). |
 | **New Plan…** | Create a new blank plan in a folder you pick. |
 | **Show Plan Folder** | Opens the plan folder in Finder (to add CSV files, for example). |
 | **Open Plan File…** | Open a whole plan someone sent you (a `.zip`); keep both or replace yours (yours is kept as a backup). |
 | **Save Plan as File…** | Save your whole plan as one `.zip` to send to someone. |
-| **Check for Updates…** | Downloads the latest version. |
+| **Check for Updates…** | Checks for a newer version; if there is one, installs it and restarts the app. |
+| **Uninstall…** | Removes the app and its downloaded files. Your plans are kept. |
 | **Quit Financial Planner** | Stops the planner. |
 
 ## Opening and closing
@@ -86,7 +88,13 @@ The file contains your real transactions, so share it privately. Details:
 
 ## Updating
 
-Menu-bar icon → **Check for Updates…**. When it's done, quit and reopen the app.
+Menu-bar icon › **Check for Updates…**. It checks for a newer release:
+
+- **Up to date:** it says so and shows your version.
+- **A newer version:** it shows both versions and asks. Click **Update**; it downloads the new
+  version (about a minute) and restarts itself. Your plans and settings are untouched.
+
+The version you're running is shown in the menu ("Financial Planner 0.x.y").
 
 ## If you already have the code
 
@@ -103,11 +111,23 @@ full no-code app instead, see `installer/README.md` in the repository
 
 ## Uninstalling
 
-1. Quit Financial Planner (menu-bar icon → Quit).
-2. Drag the app from Applications to the Trash.
-3. Delete `~/Library/Application Support/FinancialPlanner` (in Finder: Go → Go to Folder…).
+Menu-bar icon › **Uninstall…**. It lists what it removes and asks first:
 
-Your plan folders are never touched.
+- the app,
+- its downloaded files and logs (`~/Library/Application Support/FinancialPlanner`),
+- the setting that remembers which plan to open.
+
+**Your plans are never removed**; the dialog shows where the current one is. A notification
+confirms when it's done.
+
+From a terminal instead (quit the app first):
+
+```bash
+financial_plan uninstall
+```
+
+Or by hand: quit the app, drag it to the Trash, and delete
+`~/Library/Application Support/FinancialPlanner` (Finder: Go › Go to Folder…).
 
 ## Troubleshooting
 
