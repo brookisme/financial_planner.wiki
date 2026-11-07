@@ -15,7 +15,7 @@ app release on GitHub). Every step is a block you can copy and paste. Run them f
 - [6. Tag and push](#6-tag-and-push)
 - [7. Desktop app release (optional)](#7-desktop-app-release-optional)
 - [8. Check the release](#8-check-the-release)
-- [Once: point the desktop app at PyPI](#once-point-the-desktop-app-at-pypi)
+- [How the desktop app gets updates](#how-the-desktop-app-gets-updates)
 - [Fixing a bad release](#fixing-a-bad-release)
 - [What's in the package](#whats-in-the-package)
 
@@ -58,14 +58,6 @@ pixi install -e dev
 
 The version lives in one place, `src/financial_planner/__init__.py`. Set the new one (use
 [semantic versioning](https://semver.org): bug fix `0.1.1`, new features `0.2.0`):
-
-```bash
-VERSION=0.1.0
-sed -i '' "s/^__version__: str = '.*'/__version__: str = '$VERSION'/" src/financial_planner/__init__.py
-grep __version__ src/financial_planner/__init__.py
-```
-
-(On Linux use `sed -i` without the `''`.)
 
 ## 2. Test
 
@@ -172,19 +164,16 @@ menu-bar app), or in a pixi project with:
 financial-planner = { version = ">=0.1", extras = ["desktop"] }
 ```
 
-## Once: point the desktop app at PyPI
+## How the desktop app gets updates
 
-The desktop app installs the code from GitHub `main` until this is changed. After the first PyPI
-release, switch it to PyPI so updates follow releases (not every push):
+The desktop app installs `financial-planner` from **PyPI** (`installer/manifest/pixi.toml`
+allows any `0.x` version), so:
 
-```bash
-sed -i '' 's#^financial-planner = .*#financial-planner = { version = ">=0.1,<1", extras = ["desktop"] }#' installer/manifest/pixi.toml
-grep financial-planner installer/manifest/pixi.toml
-git add installer/manifest/pixi.toml
-git commit -m "(release) pixi.toml: desktop app installs from PyPI"
-```
-
-Apps built after this install from PyPI; their **Check for Updates…** picks up new releases.
+- A new install gets the newest 0.x release; no git or developer tools needed.
+- **Check for Updates…** in the menu-bar icon picks up each new PyPI release. Pushing to GitHub
+  alone doesn't reach desktop users; publishing does.
+- Going to `1.0`: widen the range in the manifest (e.g. `">=0.1,<2"`) and rebuild the app zips
+  (step 7), since existing apps won't cross the upper bound.
 
 ## Fixing a bad release
 
