@@ -51,7 +51,9 @@ sits at the top right of your screen. Click it for:
 | **Show Plan Folder** | Opens the plan in Finder, e.g. to add CSV files. |
 | **Open Plan File…** | Open a whole plan someone sent you (a `.zip`). |
 | **Save Plan as File…** | Save your whole plan as one `.zip` to send to someone. |
-| **Check for Updates…** | Gets the latest version. |
+| **Financial Planner 0.x.y** | The version you're running. |
+| **Check for Updates…** | Checks for a newer version; if there is one, installs it and restarts. |
+| **Uninstall…** | Removes the app and its downloaded files. Your plans are kept. |
 | **Quit Financial Planner** | Stops it. |
 
 - Closing the browser tab doesn't stop it; it keeps running in the menu bar.
