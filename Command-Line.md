@@ -13,6 +13,7 @@ also works). `financial_plan --help` and `financial_plan <command> --help` list 
 - [categorize](#categorize)
 - [export](#export)
 - [import](#import)
+- [uninstall](#uninstall)
 - [launcher](#launcher)
 - [pixi tasks](#pixi-tasks)
 
@@ -103,6 +104,19 @@ financial_plan import FILE [DIR] [--replace]
 Default folder: `~/FinancialPlan`, or `~/FinancialPlan 2` if that's already a plan. `--replace`
 replaces an existing plan there; the old one is kept as a backup folder next to it. Only
 `config/`, `data/` and the app state are ever unpacked, and unsafe paths are refused.
+
+## uninstall
+
+Remove the desktop app and its files.
+
+```bash
+financial_plan uninstall [--yes]
+```
+
+Lists and removes `Financial Planner.app` (in `/Applications` or `~/Applications`), the app's
+support folder (`~/Library/Application Support/FinancialPlanner`) and the remembered-plan setting,
+after asking (`--yes` skips the question). Plans are never removed. Quit the app first. To remove
+the Python package too: `pip uninstall financial-planner`.
 
 ## launcher
 
