@@ -62,7 +62,7 @@ sits at the top right of your screen. Click it for:
 
 ### Sharing a plan
 
-To give someone (say, your partner) your whole plan, with settings, CSV data and scenarios:
+To give someone (say, your partner) your whole plan, with settings, CSV data and budgets:
 
 1. **You:** menu-bar icon › **Save Plan as File…** (or Settings › **Share plan** › **Save plan as
    a file**). Send the `.zip` by AirDrop or Messages.
@@ -70,8 +70,7 @@ To give someone (say, your partner) your whole plan, with settings, CSV data and
    their first launch. If they already have a plan, they choose **Keep Both** or **Replace**
    (their old plan is kept as a backup folder).
 
-The file contains your real transactions: share it privately. To send just a what-if, use
-**Share** in the Scenarios bar instead ([Scenarios and Sharing](Scenarios-and-Sharing)).
+The file contains your real transactions: share it privately ([Sharing](Sharing)).
 
 More detail (updating, uninstalling, troubleshooting): [Desktop App](Desktop-App).
 
