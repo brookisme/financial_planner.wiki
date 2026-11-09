@@ -9,7 +9,7 @@ This tool works with real financial data. Please read this page before using it.
 - [Keeping the plan folder private](#keeping-the-plan-folder-private)
 - [What to leave out](#what-to-leave-out)
 - [How the app protects you](#how-the-app-protects-you)
-- [Sharing scenarios](#sharing-scenarios)
+- [Sharing a plan](#sharing-a-plan)
 - [Using an AI assistant](#using-an-ai-assistant)
 - [Not financial advice](#not-financial-advice)
 
@@ -26,7 +26,7 @@ This tool works with real financial data. Please read this page before using it.
 |---|---|
 | Your transactions | `data/*.csv` in your plan folder |
 | Your household, accounts, categories, rules | `config/*.yaml` in your plan folder |
-| Planner edits and saved scenarios | `.financial_planner/state.json` in your plan folder |
+| Budget edits, saved budgets and presets | `.financial_planner/state.json` in your plan folder |
 | Which plan you opened last | `~/.financial_planner.json` (just the folder path) |
 
 The `financial_planner` code folder contains **no** personal data: only the code and a fictional demo.
@@ -62,13 +62,9 @@ for them in **Settings › Categorize** and remove them from the files if that m
   your plan.
 - File uploads and file reads are limited to the plan folder.
 
-## Sharing scenarios
+## Sharing a plan
 
-A [share code or scenario file](Scenarios-and-Sharing) contains your planner amounts, 529 choices
-and retirement inputs (not transactions). Anyone with it can read those numbers, so share it like
-you would a spreadsheet of your budget.
-
-A [whole-plan file](Scenarios-and-Sharing#share-the-whole-plan) (`.zip`) contains **everything**,
+A [whole-plan file](Sharing#share-the-whole-plan) (`.zip`) contains **everything**,
 including your CSV transactions. Send it only to people you trust, privately (AirDrop, Messages),
 and delete stray copies you no longer need.
 
