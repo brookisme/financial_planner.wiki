@@ -71,9 +71,11 @@ monthly needed    = (cost − balance·(1+i)^n)·i ÷ ((1+i)^n − 1)       (0 i
 
 ## Retirement income
 
-All in today's dollars. Let `a` be the primary partner's retirement age, `yrs = a − their age today`,
-`r` the return, `f` inflation, `w` the yearly withdrawal rate. Every other partner's age at
-retirement is their age today plus `yrs`.
+All in today's dollars. Let `a` be the primary partner's retirement age, `r` the return, `f`
+inflation, `w` the yearly withdrawal rate. Each other partner retires at their own age if one is
+set, otherwise in the same year as the primary partner (their age today plus `a − primary age
+today`). For each partner, `yrs = their retirement age − their age today`; for investments, `yrs`
+is the time until the last partner retires.
 
 ### Accounts and investments
 
@@ -121,7 +123,14 @@ once all Social Security starts = the same with every benefit included
 gap / surplus                 = after-tax income − projected spending in the first retired year
 ```
 
-The first full retired year is `today's year − primary age today + 1 + a`.
+A partner's first full retired year is `today's year − their age today + 1 + their retirement age`
+(for "same year" partners, the primary partner's year). The household's retired year, when
+spending switches to retirement, is the **latest** of these; the breakdown and the gap are for that
+year.
+
+Year by year (Spending Over Time), each partner's pay stops in their own first retired year and
+their pensions, accounts and (once claimed) Social Security start; investments and "other income"
+switch over when everyone has retired.
 
 ## Spending over time
 
