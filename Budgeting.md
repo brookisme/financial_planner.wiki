@@ -1,49 +1,76 @@
-# Monthly Planner
+# Budgeting
 
-Every spending category at its monthly average, ready to edit. Change a number and the summary strip
-updates immediately.
+Your plan for a month: what you mean to spend, earn and save. It starts at your
+[Spending](Spending) averages; change any number and the page updates. Save versions as **budgets**
+and compare them.
 
 ## Contents
 
+- [Budgets](#budgets)
 - [The category table](#the-category-table)
 - [Credits and reimbursements](#credits-and-reimbursements)
+- [Below the table](#below-the-table)
 - [Income](#income)
 - [Savings](#savings)
-- [Annual, 1-time and emergency costs](#annual-1-time-and-emergency-costs)
+- [Annual expenses](#annual-expenses)
+- [Emergency fund costs](#emergency-fund-costs)
 - [Buttons](#buttons)
-- [Tips](#tips)
+- [Where budgets show up](#where-budgets-show-up)
+
+![Budgeting with a saved budget](assets/budgeting.png)
+
+## Budgets
+
+A **budget** is a named snapshot of everything in this section: planned categories, credit ticks,
+income, savings, annual expenses and emergency costs. (529 school and return settings and the
+retirement inputs are not part of a budget.)
+
+| Control | What it does |
+|---|---|
+| **12-mo avg** | Always first: the averages from your data. Click it to start from them. |
+| **A budget's button** | Loads it. Blue means it's the one showing; **•** means unsaved changes. If switching would lose changes, you're asked to click again. |
+| **Name box + Save as new** | Saves the current numbers under that name (Enter works too). |
+| **Update "…"** | Saves your changes into the budget that's showing. |
+| **Delete** | Removes it. Click twice. |
+| **Start from averages** | Everything back to the averages. Click twice. Saved budgets are kept. |
+
+The line under the buttons only appears when there's something to say (unsaved changes, or "click
+again"). Budgets are saved in the plan folder (`.financial_planner/state.json`). If a setting such
+as a partner's pay changes later, budgets that never changed that number follow the new setting.
 
 ## The category table
 
-![The monthly planner](assets/planner.png)
-
 | Column | Meaning |
 |---|---|
-| **Category** | Click the name to open it in [Explore Spending](Explore-Spending). |
-| **N-mo avg** | Average per month over the data window (usually 12 months). |
-| **Low – high month** | The cheapest and most expensive month. |
-| **Planned / mo** | Your number. Starts at the average; type to change it. |
-| **Change** | Planned minus average. Green = less, red = more. |
+| **Category** | Click the name to see it in [Spending](Spending). |
+| **Planned / mo** | Your number. Starts at the average; type to change it. Changed boxes turn blue. |
+| **Compare** | Pick **12-mo avg** or any saved budget in the column heading. Not editable. |
+| **Difference** | Planned minus compare. Green = less spending (or more credit), red = more. |
 
-Categories are grouped under headings (e.g. Essentials, Flexible) set by each category's `group`
-([Categories](Categories)). Within a group they're sorted by size. **Total regular spending** is at
-the bottom.
-
-Only **regular** categories appear here. Annual, 1-time and emergency costs, credits and ignored categories are handled
-below or not at all ([Categories](Categories#kinds)).
+Categories are grouped by their `group` ([Categories](Categories)) and sorted by size, with
+**Total regular spending** at the bottom. Only regular categories appear; annual costs are in their
+own box ([below](#annual-expenses)).
 
 ## Credits and reimbursements
 
-Money coming in that offsets spending (work reimbursements, refunds) is a **credit** category. Each
-has a checkbox: ticked means "subtract it from spending".
+Money coming in that offsets spending (work reimbursements, refunds) is a **credit** category. Tick it
+to subtract it.
 
-- A credit that **offsets** a spending category (e.g. reimbursements for Shopping & Household)
-  appears as an indented line under that category, followed by a **net** line.
-- A credit with no `offsets` appears **below the total**, followed by **Net spending**.
-- A credit that offsets a **one-time** category (e.g. a federal refund against income tax) appears
-  under that toggle instead (see below).
+- A credit that **offsets** a spending category appears under it, followed by a **net** line.
+- A credit with no `offsets` appears below the total.
 
-Credits are amounts you can edit too. Whether each one is on by default comes from `default_on`.
+Whether each starts ticked comes from `default_on`.
+
+## Below the table
+
+Each line has Planned, Compare and Difference too:
+
+- **Net spending**: planned categories minus ticked credits.
+- **Annual expenses**: the [annual list](#annual-expenses) ÷ 12.
+- **Emergency fund costs**: paid from the fund, so not counted in the total (unless there's no
+  emergency fund).
+- One line per **529, savings account, emergency fund and investment**.
+- **Monthly total, spending + savings**.
 
 ## Income
 
@@ -52,53 +79,49 @@ take-home pay in [Settings › Household](Settings-Editor#household).
 
 ## Savings
 
-One row per:
-- child's **529** contribution (also editable on that child's [529 card](College-529s)),
-- **savings account** and **emergency fund** ([Settings › Savings & income](Settings-Editor#savings--income)),
-- **stocks** and **bonds** account (feeds the investment's balance in [Retirement](Retirement#investments)).
+One row per child's **529**, **savings account**, **emergency fund**, **stocks** and **bonds**
+account ([Settings › Savings & income](Settings-Editor#savings--income)). Each row chooses how much
+goes in:
 
-Each row has a **$/mo | % left** switch:
+| Choice | Puts in |
+|---|---|
+| **$/mo** | A fixed amount every month. |
+| **% left** | A share of what is left after spending, annual expenses and **all the fixed amounts**, kept between an optional **min** and **max**. The amount it works out to today is shown. |
+| **rest** | Whatever is still left after the fixed and % rows. Several "rest" rows split it evenly. |
 
-- **$/mo**: a fixed amount every month.
-- **% left**: a share of what is left each month after spending, taxes and all the fixed amounts,
-  kept between an optional **min** and **max**. The amount it works out to today is shown beside
-  it. In [Spending over time](Spending-Over-Time) it is worked out again each year, so it grows
-  when the kids leave home or pay goes up. Several % rows each take their share of the same
-  amount.
+In [Spending over time](Spending-Over-Time) and [Retirement](Retirement), % and rest rows are worked
+out again each year, so they grow when the kids leave home or pay goes up.
 
-Savings accounts and emergency funds show their balance today. With a **max balance**, the note
-says the year it is reached (or that it won't be at this rate) and which investment gets the
-contributions after that.
+Savings accounts and emergency funds show their balance today. With a **max balance**, the note says
+the year it is reached (or that it won't be at this rate) and which investment gets the contributions
+after that.
 
-## Annual, 1-time and emergency costs
+## Annual expenses
 
-![Yearly and one-time cost toggles](assets/planner-one-time.png)
+Your own list of yearly costs: **+ Add**, type a name (e.g. Taxes) and the yearly amount, **×** to
+remove. Add as many as you like, or none. The box shows the total per year and per month, and that
+monthly amount counts in the budget. Each budget has its own list; a new one starts from your
+`annual` categories' yearly totals.
 
-Irregular costs are kept out of the averages so they don't distort the regular budget. Each gets a
-toggle showing its monthly equivalent (total over the window ÷ months), in one of three boxes:
+## Emergency fund costs
 
-- **Annual expenses** (`annual`): yearly bills such as income and property tax.
-- **1-time purchases** (`one_time`): furniture, appliances.
-- **Emergency fund costs** (`emergency`): repairs and other surprises. These are paid from the
-  emergency fund, not the monthly budget. Only what the fund can't cover comes out of the month
-  ([Spending over time](Spending-Over-Time) shows when). With no emergency fund they count as
-  spending.
-
-- Tick one to count it.
-- **Tax** annual expenses and purchases count in the strip's **Tax set-aside**; the others count
-  in **Spending**.
-- A credit nested under a cost (e.g. "Subtract the federal refund") reduces it; the line
-  shows the **Net** result. It's disabled while its parent is off.
+What you expect to take out of the emergency fund each month. Leave it empty to match what goes in
+(the fund holds steady); more makes it shrink, less makes it grow. The note says which. Whatever the
+fund can't cover comes out of that month. With no emergency fund, it counts as spending.
 
 ## Buttons
 
 | Button | What it does |
 |---|---|
-| **Reset to averages** | Planner amounts, income, savings and toggles back to their starting values. |
+| **Fill from Spending** | Sets Planned / mo to the averages of the period shown in [Spending](Spending#periods) (for All data and Typical year: total ÷ months). |
+| **Reset to averages** | Everything in this section back to the 12-month averages. |
 | **Try 10% less on flexible spending** | Sets every category marked `flexible` to 90% of its average. |
 
-## Tips
+## Where budgets show up
 
-- Planned amounts drive the long-range projections too: [Spending Over Time](Spending-Over-Time)
-  and the retirement comparison start from them.
-- Want to keep a version? Save it as a [scenario](Scenarios-and-Sharing).
+- The same budget buttons sit at the top of [College 529s](College-529s) and
+  [Retirement](Retirement). They're one control: switching anywhere switches everywhere (529 and
+  retirement savings come from the budget).
+- The summary rows at the top of the page compare the actual last 12 months with any budget
+  ([Tour of the App](Tour-of-the-App#the-summary-rows)).
+- [Spending](Spending#attach-a-budget) can attach a budget to its chart.
