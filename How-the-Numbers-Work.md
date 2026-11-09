@@ -31,19 +31,42 @@ and [`src/financial_planner/summary.py`](https://github.com/brookisme/financial_
 ## Averages
 
 For each category: **average = total over the window ÷ number of months**. Refunds inside a
-spending category reduce it. Credit averages are shown as positive amounts to subtract. One-time
-categories use the same formula for their "per month" set-aside.
+spending category reduce it. Credit averages are shown as positive amounts to subtract. Annual,
+1-time and emergency categories use the same formula for their "per month" amount.
 
 ## The monthly budget
 
 ```
 spending   = Σ planned regular categories
-           − Σ planned credits that are ticked (not nested under a one-time cost)
-           + Σ ticked non-tax one-time costs (each net of its ticked nested credits)
-tax        = Σ ticked tax one-time costs (each net of its ticked nested credits)
-savings    = Σ 529 contributions + Σ savings + Σ investment contributions
-left over  = take-home income − spending − savings − tax
+           − Σ planned credits that are ticked (not nested under a cost)
+           + Σ ticked non-tax annual and 1-time costs (each net of its ticked nested credits)
+           + Σ ticked emergency costs, only if there is no emergency fund
+tax        = Σ ticked tax annual and 1-time costs (each net of its ticked nested credits)
+free       = take-home income − spending − tax
+fixed      = Σ contributions set as $/mo
+base       = free − fixed
+each % row = clamp(max(base, 0) × its %, min, max)
+left over  = base − Σ % rows
 ```
+
+A savings account already at its max counts as investing (its contribution goes to its overflow
+investment).
+
+## Balances over time
+
+From today, month by month, every 529, savings account, emergency fund and investment:
+
+1. grows at its own rate (529s: the college return; savings: `return_pct`; investments: their
+   return in Retirement);
+2. pays that month's emergency costs from the emergency funds, in order; what they can't cover is
+   taken out of the month (shown as "can't cover" in Spending over time);
+3. gets its contribution, worked out as above from **that year's** income and spending (so % rows
+   follow raises, children leaving and retirement);
+4. a savings account with a max takes only what fits under the max; the rest goes to its overflow
+   investment (or stays in the left-over when there are no investments).
+
+529s stop at graduation; investments, and savings marked `stops_at_retirement`, stop once everyone
+has retired.
 
 ## Compound growth
 
@@ -84,8 +107,9 @@ balance at retirement = growth(balance today, monthly addition, round(yrs·12), 
 monthly income        = balance at retirement ÷ (1+f)^yrs × w ÷ 12
 ```
 
-Retirement accounts use the general return `r`; each investment uses its own `return_pct`, with its
-monthly addition taken from the planner.
+Retirement accounts use the general return `r`. Investments take their balance at retirement from
+the [month-by-month balances](#balances-over-time) (their own return, planner contributions and any
+overflow from full savings accounts). With fixed contributions this equals the growth formula above.
 
 ### Pensions
 
@@ -141,11 +165,12 @@ children home  = children whose graduation (year + month/12) is later than y + 0
 share gone     = (all children − children home) ÷ all children      (0 with no children)
 category       = planned × max(0, 1 + share gone × kids-gone %)
                  × max(0, 1 + retired %)          (once retired)
-living         = Σ categories + ticked non-tax one-time costs − ticked credits
+living         = Σ categories + ticked non-tax annual and 1-time costs − ticked credits
                  (only those marked in_retirement once retired)
 spending       = living + tax set-aside (in_retirement ones once retired) + health insurance (once retired)
-savings        = 529s for children still home + savings (unless stopped by retirement)
-                 + investment contributions (until retirement)
+                 + emergency costs the emergency funds can't cover
+savings        = that year's contributions from the month-by-month balances (529s for children
+                 still home, savings unless stopped by retirement, investments until retirement)
 ```
 
 ## Income over time
