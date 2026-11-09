@@ -35,7 +35,7 @@ planner in your browser and lives in the menu bar. No terminal needed.
 2. It asks **how you'd like to start**:
    - **Start a new plan**: a new, empty plan in `FinancialPlan` in your home folder.
    - **Open a plan someone shared with me**: pick the `.zip` they sent (see
-     [Share the whole plan](Scenarios-and-Sharing#share-the-whole-plan)).
+     [Share the whole plan](Sharing#share-the-whole-plan)).
    - **Use a plan folder I already have, or choose where to start one**: a folder picker.
    - **Try the demo**: a fictional household in `~/FinancialPlan-Demo`, to look around.
 3. The planner opens in your browser and the icon appears in the menu bar. Continue with the
@@ -78,13 +78,13 @@ of the screen while the app runs.
 ## Sharing a plan
 
 1. **Send:** menu-bar icon › **Save Plan as File…** saves one `.zip` (settings, categories and
-   rules, CSV data, planner edits and scenarios). Send it by AirDrop or Messages.
+   rules, CSV data, budget edits and saved budgets). Send it by AirDrop or Messages.
 2. **Open:** menu-bar icon › **Open Plan File…** (or, on a first launch, **Open a plan someone
    shared with me**). Choose **Keep Both** or **Replace**; replacing keeps the old plan as a
    backup folder next to it.
 
 The file contains your real transactions, so share it privately. Details:
-[Share the whole plan](Scenarios-and-Sharing#share-the-whole-plan).
+[Share the whole plan](Sharing#share-the-whole-plan).
 
 ## Updating
 
