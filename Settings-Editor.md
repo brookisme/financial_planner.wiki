@@ -59,8 +59,13 @@ written.
 ## Savings & income
 
 - **Other take-home income per month** (rental income, side work…).
-- **Savings**: name, per month, and **Stops at retirement**.
-- **Investments**: name, balance today, yearly return (0% = off), added per month.
+- **Savings**: name, type (savings account or emergency fund), balance today, an optional **max
+  balance** and the investment that gets contributions past it, yearly interest, the
+  contribution, and **Stops at retirement**.
+- **Investments**: name, type (stocks or bonds), balance today, yearly return (0% = off) and the
+  contribution.
+- **Contribution** (also for each child's 529 in Household): *Fixed $ per month*, or *% of what is
+  left each month* with an optional minimum and maximum per month.
 
 Click **Save**.
 
