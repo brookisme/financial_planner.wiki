@@ -52,8 +52,8 @@ for how the files are organized.
 
 ## household.partners
 
-One or more. The **first** is the primary partner: the retirement slider is their age, and everyone
-retires in the same calendar year.
+One or more. The **first** is the primary partner: the big retirement slider and chart follow their
+age. Others retire in the same calendar year unless they have their own `retirement_age`.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -64,6 +64,7 @@ retires in the same calendar year.
 | `take_home_note` | `''` | Shown next to the planner input. |
 | `raise_pct` | `0` | Yearly raise above inflation, until retirement. |
 | `social_security` | | See below. |
+| `retirement_age` | none | Starting retirement age (40–80). First partner: empty uses `default_age`. Others: empty = same year as the first partner. |
 | `pensions` | `[]` | See below. |
 | `accounts` | `[]` | See below. |
 
@@ -161,7 +162,7 @@ A number (default `0`): other take-home income per month.
 | `withdrawal_pct` | `4` | Yearly withdrawal rate in retirement. |
 | `tax_pct` | `12` | Overall income tax rate in retirement. |
 | `health_insurance_monthly` | `0` | Health insurance after retiring. |
-| `default_age` | `65` | Starting retirement age of the primary partner (40–80). |
+| `default_age` | `65` | Starting retirement age of the primary partner (40–80), unless they set `retirement_age`. |
 | `presets` | see below | Named return / inflation pairs. |
 
 Default presets:
