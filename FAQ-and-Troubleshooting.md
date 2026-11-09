@@ -30,7 +30,9 @@ Each person can keep a copy of the plan folder and send scenarios back and forth
 the same time isn't supported.
 
 **Can partners retire in different years?**
-Not yet: everyone retires in the same calendar year as the first partner.
+Yes. In **Retirement**, untick **same year as …** under the second partner's slider and set their
+age, or set `retirement_age` for them in **Settings › Household**. See
+[Retirement](Retirement#retirement-age).
 
 ## Data and categories
 
