@@ -61,7 +61,7 @@ age. Others retire in the same calendar year unless they have their own `retirem
 | `id` | slug of name | Stable key used by saved state; set it if you'll rename people. |
 | `age` | (required) | Age today. |
 | `take_home_monthly` | `0` | Net pay per month. |
-| `take_home_note` | `''` | Shown next to the planner input. |
+| `take_home_note` | `''` | Shown next to the income input in Budgeting. |
 | `raise_pct` | `0` | Yearly raise above inflation, until retirement. |
 | `social_security` | | See below. |
 | `retirement_age` | none | Starting retirement age (40–80). First partner: empty uses `default_age`. Others: empty = same year as the first partner. |
@@ -142,9 +142,10 @@ Every 529, savings account and investment uses the same contribution fields:
 | Field | Default | Meaning |
 |---|---|---|
 | `monthly` | `0` | A fixed amount per month (used when `left_pct` is empty). |
-| `left_pct` | none | Instead of a fixed amount: this % of what is left each month after spending, taxes and every fixed contribution. Each % line takes its share of the same amount. |
+| `left_pct` | none | Instead of a fixed amount: this % of what is left each month after spending, annual expenses and every fixed contribution. Each % line takes its share of the same amount. |
 | `min_monthly` | none | With `left_pct`: put in at least this much, even when nothing is left. |
 | `max_monthly` | none | With `left_pct`: put in at most this much. |
+| `rest` | `false` | Instead: an even share of whatever is left after the fixed and `left_pct` contributions (split between every contribution with `rest: true`). Not with `left_pct`. |
 
 ## savings
 
@@ -152,7 +153,7 @@ Savings accounts and emergency funds, plus the [contribution fields](#contributi
 
 | Field | Default | Meaning |
 |---|---|---|
-| `name` | (required) | Label in the planner. |
+| `name` | (required) | Label in Budgeting. |
 | `id` | slug of name | Stable key. |
 | `type` | `savings` | `savings` or `emergency`. Costs in `emergency` categories are paid from emergency funds. |
 | `balance` | `0` | Balance today. |
@@ -260,7 +261,7 @@ Details and examples: [Data Sources](Data-Sources).
 | `retired_pct` | `0` | % change after retiring. |
 | `default_on` | `false` | Costs (annual / one_time / emergency) and credits: counted by default. |
 | `in_retirement` | `false` | Costs and credits: continues after retiring. |
-| `tax` | `false` | Annual / one_time: part of the tax set-aside. |
+| `tax` | `false` | Accepted for older plans; no longer used. |
 | `offsets` | none | Credit only: a spending or cost category it reduces. |
 | `label` | none | Toggle text. |
 | `note` | none | Small print. |
