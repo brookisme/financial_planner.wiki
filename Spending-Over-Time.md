@@ -39,6 +39,12 @@ One row per life stage: today, each child out of the house (the year after gradu
 and "all Social Security started" if that's later. Columns: year, ages, living costs, taxes, health
 insurance, savings, total out, income and what's left over.
 
+## Savings balances
+
+The balance of every 529, savings account, emergency fund and investment at the start of each
+stage (529s until college starts), and the year each savings account with a max reaches it. See
+[How the numbers work](How-the-Numbers-Work#balances-over-time).
+
 ## Category changes
 
 ![Kids-gone and retired changes by category](assets/future-categories.png)
@@ -65,8 +71,11 @@ retirement, transportation −20%. **Reset these guesses** returns to the starti
 ## What's built in
 
 - Each child's 529 contribution stops at their high-school graduation.
-- Savings accounts marked `stops_at_retirement`, investment contributions, and credits or one-time
-  costs **not** marked `in_retirement` stop when you retire.
+- Savings accounts marked `stops_at_retirement`, investment contributions, and credits or costs
+  **not** marked `in_retirement` stop when you retire.
+- Contributions set as "% left" are worked out again each year from that year's left-over.
+- Emergency costs come out of the emergency fund; the tooltip shows any part it can't cover, which
+  counts as spending that year.
 - Taxes marked `in_retirement` (e.g. property tax) continue.
 - Income before retirement is today's take-home pay, keeping pace with inflation plus each
   partner's yearly raise.
