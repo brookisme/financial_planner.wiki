@@ -18,7 +18,9 @@ Every transaction ends up in exactly one category. A category's **kind** decides
 | Kind | Use for | How it's counted |
 |---|---|---|
 | `spending` (default) | Regular monthly spending: groceries, dining, utilities… | Averaged; a row in the [planner](Monthly-Planner). |
-| `one_time` | Irregular or yearly costs: property tax, income-tax payments, a big purchase | Kept out of averages; an on/off toggle under "Yearly and one-time costs". |
+| `annual` | Yearly bills: property tax, income-tax payments, a yearly insurance premium | Kept out of averages; an on/off toggle under "Annual expenses". |
+| `one_time` | 1-time purchases: furniture, a new appliance | Kept out of averages; an on/off toggle under "1-time purchases". |
+| `emergency` | Unplanned costs: car or home repairs, a vet emergency | Kept out of averages; a toggle under "Emergency fund costs". Paid from the [emergency fund](Monthly-Planner#savings) instead of the monthly budget (counted as spending if there is no emergency fund). |
 | `credit` | Money in that offsets spending: work reimbursements, refunds, deposits | An on/off line you can subtract. |
 | `ignore` | Not spending at all: paychecks, card payments, transfers between your accounts, 529 or savings transfers | Never counted (but still visible in Settings › Categorize). |
 
@@ -37,12 +39,12 @@ the purchase; they reduce it.
 | `flexible` | `false` | spending | Trimmed by "Try 10% less on flexible spending". |
 | `kids_gone_pct` | `0` | spending | % change once all children have left home. |
 | `retired_pct` | `0` | spending | % change after retiring (on top of kids-gone). |
-| `default_on` | `false` | one_time, credit | Ticked by default. |
-| `in_retirement` | `false` | one_time, credit | Continues after retiring. |
-| `tax` | `false` | one_time | Counts in "Tax set-aside" instead of spending. |
+| `default_on` | `false` | annual, one_time, emergency, credit | Ticked by default. |
+| `in_retirement` | `false` | annual, one_time, emergency, credit | Continues after retiring. |
+| `tax` | `false` | annual, one_time | Counts in "Tax set-aside" instead of spending. |
 | `offsets` | none | credit | The category this credit reduces (see below). |
-| `label` | | one_time, credit | Text for the toggle, e.g. "Set aside for property tax". |
-| `note` | | one_time, credit | Small print next to the toggle. |
+| `label` | | costs, credit | Text for the toggle, e.g. "Set aside for property tax". |
+| `note` | | costs, credit | Small print next to the toggle. |
 
 ## Credits and what they offset
 
@@ -51,7 +53,7 @@ Where a credit appears depends on `offsets`:
 | `offsets` | Appears | Example |
 |---|---|---|
 | a **spending** category | Indented under it in the planner, with a "net" line | Work reimbursements under Shopping & Household |
-| a **one_time** category | Nested under that toggle, reducing it | Federal tax refund under Income tax |
+| an **annual**, **one_time** or **emergency** category | Nested under that toggle, reducing it | Federal tax refund under Income tax |
 | nothing | Below the planner total, with "Net spending" | Other credits (mobile deposits, cash-outs) |
 
 ```yaml
@@ -64,11 +66,11 @@ Credits stop at retirement unless `in_retirement: true`.
 
 ## Taxes
 
-Make tax payments `one_time` with `tax: true` so they show in the strip's **Tax set-aside**:
+Make tax payments `annual` with `tax: true` so they show in the strip's **Tax set-aside**:
 
 ```yaml
-- {name: Income tax, kind: one_time, tax: true, default_on: true}            # stops at retirement
-- {name: Property tax, kind: one_time, tax: true, in_retirement: true}       # continues
+- {name: Income tax, kind: annual, tax: true, default_on: true}            # stops at retirement
+- {name: Property tax, kind: annual, tax: true, in_retirement: true}       # continues
 ```
 
 ## Groups and flexible spending
@@ -98,6 +100,6 @@ Starting guesses for [Spending Over Time](Spending-Over-Time#category-changes), 
 
 `financial_plan init` writes one: Housing, Utilities, Groceries, Kids' school, Kids' activities,
 Health & Wellness, Insurance, Transportation (Essentials); Shopping & Household, Dining, Travel,
-Entertainment, Subscriptions & Phone (Flexible); Other; Income tax and Property tax (one-time);
+Entertainment, Subscriptions & Phone (Flexible); Other; Income tax and Property tax (annual);
 Other credits; Paychecks and Transfers & payments (ignore). The demo adds Coffee, Pets, Venmo,
 Cash & checks, Furniture and reimbursement examples.
