@@ -15,7 +15,7 @@ No. The app runs on your computer and only answers requests from it. See
 [Privacy and Safety](Privacy-and-Safety).
 
 **Where are my changes saved?**
-Settings in `config/*.yaml`; numbers changed on the page and scenarios in
+Settings in `config/*.yaml`; numbers changed on the page, saved budgets and presets in
 `.financial_planner/state.json`, both in the plan folder.
 
 **Why is a box blue?**
@@ -25,9 +25,9 @@ You changed it from its starting value.
 No, reload the page.
 
 **Can two people use the same plan?**
-Each person can keep a copy of the plan folder and send scenarios back and forth with share codes
-([Scenarios and Sharing](Scenarios-and-Sharing#share)). Opening one folder from two computers at
-the same time isn't supported.
+Each person can keep a copy of the plan folder; send the whole plan as a file to bring the other
+up to date ([Sharing](Sharing)). Opening one folder from two computers at the same time isn't
+supported.
 
 **Can partners retire in different years?**
 Yes. In **Retirement**, untick **same year as …** under the second partner's slider and set their
@@ -38,7 +38,7 @@ age, or set `retirement_age` for them in **Settings › Household**. See
 
 **A transaction is in the wrong category.**
 Open **Settings › Categorize**, click it, and choose the right category: just that transaction, or
-a rule for all like it. Or use **Recategorize** in [Explore Spending](Explore-Spending#recategorize-mode).
+a rule for all like it. Or use **Recategorize** in [Explore Spending](Spending#recategorize-mode).
 The row's **Set by** column shows which rule put it there.
 
 **My spending looks far too high.**
@@ -66,8 +66,8 @@ Rename in **Settings › Categories** instead: it updates the rules for you. In 
 
 ## Numbers
 
-**Why doesn't the planner total match my bank balance change?**
-The planner is spending only: transfers, paychecks and savings are excluded by design, and accounts
+**Why doesn't the spending total match my bank balance change?**
+Spending is spending only: transfers, paychecks and savings are excluded by design, and accounts
 you didn't export aren't included.
 
 **Why is "income at retirement" lower than "once all Social Security starts"?**
