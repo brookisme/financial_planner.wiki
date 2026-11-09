@@ -41,9 +41,9 @@ a config error (with a link to fix it).
 | Figure | Meaning |
 |---|---|
 | **Take-home income** | Everyone's take-home pay plus other income, per month. |
-| **Spending** | Planned regular spending, minus credits you've ticked, plus one-time costs you've ticked (not taxes). |
-| **Savings** | 529s, savings transfers and investment contributions. |
-| **Tax set-aside** | One-time tax costs you've ticked (e.g. income tax), net of nested refunds. Shows "off" if none are ticked. |
+| **Spending** | Planned regular spending, minus credits you've ticked, plus annual and 1-time costs you've ticked (not taxes). Emergency costs are paid from the emergency fund. |
+| **Savings** | 529s, savings accounts, emergency funds and investing. |
+| **Tax set-aside** | Tax costs you've ticked (e.g. income tax), net of nested refunds. Shows "off" if none are ticked. |
 | **Left over each month** | Income − spending − savings − tax set-aside, with the yearly figure below. Green if positive, red if short. |
 
 ## The sections
@@ -71,5 +71,5 @@ a config error (with a link to fix it).
 - A **blue box** is a value you changed from its starting value.
 - **Green** is better (less spending, more left over); **red** is worse.
 - Amounts in **parentheses** are negative, e.g. `($113)`.
-- **Gray bars** in spending charts are one-time costs.
+- **Gray bars** in spending charts are annual, 1-time and emergency costs.
 - "Today's dollars" means adjusted for inflation so years compare directly.
