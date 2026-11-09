@@ -54,7 +54,7 @@ tests/             pytest
   settings. It sends the browser one JSON payload.
 - **TypeScript owns the interaction and the projections**, so sliders respond instantly. The math is
   isolated in `model.ts` and tested on its own.
-- **State** (page edits, scenarios) goes back to the server and is stored in the plan folder.
+- **State** (page edits, saved budgets, presets) goes back to the server and is stored in the plan folder.
 - Config saves go through the same pydantic validation as loading, so invalid YAML never reaches
   disk.
 
@@ -74,7 +74,7 @@ All under `/api`, on `127.0.0.1` only. Requests that change anything need the he
 | GET / POST | `/api/files` | List / upload CSVs in `data/`. |
 | GET | `/api/inspect?file=…` | Columns, sample and guesses for a CSV. |
 | POST | `/api/sources/preview` | Parse files with unsaved source settings. |
-| GET / PUT | `/api/state`, `/api/state/{ui\|scenarios}` | Page state and scenarios. |
+| GET / PUT | `/api/state`, `/api/state/{ui\|budgets\|presets\|scenarios}` | Page state, saved budgets (and picker choices), return / inflation presets. `scenarios` is kept for older plans. |
 
 ## Frontend
 
