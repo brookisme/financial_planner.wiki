@@ -38,7 +38,7 @@ written.
 | Name | Use a generic name (Partner A). |
 | Age | Today. The **first** partner's age drives the retirement slider. |
 | Take-home pay per month | Net pay. |
-| Where that number came from | Optional note shown in the planner (e.g. "pay stub"). |
+| Where that number came from | Optional note shown in Budgeting (e.g. "pay stub"). |
 | Yearly raise above inflation (%) | 0 = keeps pace with inflation. |
 | Social Security at 67 | Monthly, from the Social Security statement. |
 | Claims Social Security at | "When retiring (62+)" or 62–70. |
@@ -64,8 +64,10 @@ written.
   contribution, and **Stops at retirement**.
 - **Investments**: name, type (stocks or bonds), balance today, yearly return (0% = off) and the
   contribution.
-- **Contribution** (also for each child's 529 in Household): *Fixed $ per month*, or *% of what is
-  left each month* with an optional minimum and maximum per month.
+- **Contribution** (also for each child's 529 in Household): *Fixed $ per month*, *% of what is
+  left each month* with an optional minimum and maximum per month, or *The rest* (an even share of
+  whatever is left after the fixed and % contributions). These are the starting values; change them
+  in [Budgeting › Savings](Budgeting#savings).
 
 Click **Save**.
 
@@ -94,7 +96,7 @@ One card per source with **Edit** / **Remove**, plus the list of CSV files in `d
 
 An editable table of every category: name, kind, group, flexible, kids-gone %, retired %, on by
 default, in retirement, tax, offsets, toggle label and note. **↑** moves a row up (order sets the
-planner's group order); **Remove** deletes; **+ Add category** adds a row; **Save categories**
+group order in Spending and Budgeting); **Remove** deletes; **+ Add category** adds a row; **Save categories**
 saves.
 
 **Renaming** a category also updates every rule, bank-category mapping, `offsets` and default that
@@ -107,9 +109,9 @@ The full transaction table and the rule list. See
 
 ## Share plan
 
-Save the whole plan (settings, data and, optionally, your edits and scenarios) as one `.zip` to
+Save the whole plan (settings, data and, optionally, your edits and saved budgets) as one `.zip` to
 send to someone, and how to open one you received. See
-[Share the whole plan](Scenarios-and-Sharing#share-the-whole-plan).
+[Share the whole plan](Sharing#share-the-whole-plan).
 
 ## Going back to the budget
 
