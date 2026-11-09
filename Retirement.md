@@ -20,9 +20,16 @@ probably spend in retirement.
 
 ## Retirement age
 
-The big slider is the **first partner's** retirement age. Everyone in the household retires in that
-same calendar year, so other partners' ages at retirement follow from their age today. The line next
-to it shows the year and how many years from now.
+The big slider is the **first partner's** retirement age; the chart and table follow it. The line
+next to it shows the year and how many years from now.
+
+Each other partner has their own slider below it. By default **same year as …** is ticked, so they
+retire in the same calendar year and their age follows from their age today. Untick it (or just
+move their slider) to give them their own retirement age. Their pay stops, and their pensions,
+accounts and Social Security start, in their own year. Spending switches to retirement (health
+insurance, retirement changes, savings stop) once **everyone** has retired, and the breakdown below
+shows income from that year. To set a starting age in the config, use `retirement_age` in
+**Settings › Household**.
 
 ## The income breakdown
 
@@ -123,4 +130,4 @@ estimates are treated as today's dollars.
 
 - One flat tax rate; no early-withdrawal penalties, required minimum distributions or Medicare costs.
 - Withdrawals are a fixed percentage; the model doesn't run balances down over time.
-- Everyone retires in the same year.
+- Spending switches to retirement only once the last partner has retired.
