@@ -16,16 +16,16 @@ a few settings you enter in the app or in YAML files.
 
 ## What it does
 
-![The app header and the monthly summary strip](assets/header-strip.png)
+![The summary rows: the actual last 12 months against a budget](assets/header-strip.png)
 
 | Section | Answers |
 |---|---|
-| [Monthly Planner](Monthly-Planner) | What do we spend each month, and what's left over if we change things? |
-| [Explore Spending](Explore-Spending) | Where does the money actually go, month by month and merchant by merchant? |
+| [Spending](Spending) | Where does the money actually go, month by month, day by day and merchant by merchant? Are we over or under budget? |
+| [Budgeting](Budgeting) | What do we plan to spend and save each month, and how do budget A and budget B compare? |
 | [College 529s](College-529s) | Will each child's 529 cover college, and what would? |
 | [Retirement](Retirement) | What income will we have at each retirement age, and is it enough? |
 | [Spending Over Time](Spending-Over-Time) | How do costs change as the kids leave home and after we retire? |
-| [Scenarios and Sharing](Scenarios-and-Sharing) | What's the difference between plan A and plan B? |
+| [Sharing](Sharing) | How do I give my partner the whole plan? |
 
 ## How it works
 
@@ -56,9 +56,9 @@ Nothing is ever uploaded. See [Privacy and Safety](Privacy-and-Safety).
 **Getting started:** [Installation](Installation) · [Quick Start](Quick-Start) ·
 [Privacy and Safety](Privacy-and-Safety)
 
-**Using the app:** [Tour of the App](Tour-of-the-App) · [Monthly Planner](Monthly-Planner) ·
-[Explore Spending](Explore-Spending) · [College 529s](College-529s) · [Retirement](Retirement) ·
-[Spending Over Time](Spending-Over-Time) · [Scenarios and Sharing](Scenarios-and-Sharing)
+**Using the app:** [Tour of the App](Tour-of-the-App) · [Spending](Spending) ·
+[Budgeting](Budgeting) · [College 529s](College-529s) · [Retirement](Retirement) ·
+[Spending Over Time](Spending-Over-Time) · [Sharing](Sharing)
 
 **Setting up your plan:** [Plan Folder](Plan-Folder) · [Settings Editor](Settings-Editor) ·
 [Data Sources](Data-Sources) · [Categories](Categories) ·
