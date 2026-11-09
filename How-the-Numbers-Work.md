@@ -10,12 +10,15 @@ and [`src/financial_planner/summary.py`](https://github.com/brookisme/financial_
 - [Signs and the data window](#signs-and-the-data-window)
 - [Averages](#averages)
 - [The monthly budget](#the-monthly-budget)
+- [Balances over time](#balances-over-time)
+- [Spending: periods and vs budget](#spending-periods-and-vs-budget)
 - [Compound growth](#compound-growth)
 - [College 529s](#college-529s)
 - [Retirement income](#retirement-income)
   - [Accounts and investments](#accounts-and-investments)
   - [Pensions](#pensions)
   - [Social Security](#social-security)
+  - [Saved by retirement](#saved-by-retirement)
   - [Totals and the gap](#totals-and-the-gap)
 - [Spending over time](#spending-over-time)
 - [Income over time](#income-over-time)
@@ -27,6 +30,8 @@ and [`src/financial_planner/summary.py`](https://github.com/brookisme/financial_
 - The **window** is `plan.months` calendar months (12 by default) ending at `plan.last_month`, or at
   the newest counted transaction if that isn't set. `ignore` categories don't move the window.
 - **Today** is `plan.today`, or the month after the window.
+- Budgeting's starting averages use the window. [Spending](Spending) can also show every month in
+  your CSVs (All data, Typical year).
 
 ## Averages
 
@@ -39,15 +44,18 @@ spending category reduce it. Credit averages are shown as positive amounts to su
 ```
 spending   = Σ planned regular categories
            − Σ planned credits that are ticked (not nested under a cost)
-           + Σ ticked non-tax annual and 1-time costs (each net of its ticked nested credits)
-           + Σ ticked emergency costs, only if there is no emergency fund
-tax        = Σ ticked tax annual and 1-time costs (each net of its ticked nested credits)
-free       = take-home income − spending − tax
+           + emergency fund costs, only if there is no emergency fund
+annual     = Σ the budget's annual expenses ÷ 12
+free       = take-home income − spending − annual
 fixed      = Σ contributions set as $/mo
 base       = free − fixed
 each % row = clamp(max(base, 0) × its %, min, max)
-left over  = base − Σ % rows
+rest       = max(base − Σ % rows, 0) ÷ number of "rest" rows      (each "rest" row gets this)
+left over  = base − Σ % rows − Σ rest rows
 ```
+
+Fixed amounts always come off first; every % row takes its share of the same base; "rest" rows split
+whatever is still left. Emergency fund costs, when empty, equal what goes into the emergency funds.
 
 A savings account already at its max counts as investing (its contribution goes to its overflow
 investment).
@@ -67,6 +75,23 @@ From today, month by month, every 529, savings account, emergency fund and inves
 
 529s stop at graduation; investments, and savings marked `stops_at_retirement`, stop once everyone
 has retired.
+
+## Spending: periods and vs budget
+
+For the months in the period shown (all data, a year, a selection, or each calendar month's
+average for Typical year):
+
+```
+average  = total ÷ number of months          min / max = lowest / highest month
+vs budget (a category)   = (average − planned) ÷ planned
+vs budget (spending)     = (Σ regular + Σ annual-kind categories − ticked planner credits)
+                           vs (Σ planned regular + annual ÷ 12 − planned ticked credits)
+```
+
+1-time and emergency categories and savings transfers are left out of "vs budget": a budget has no
+line for them. The daily view compares that month's total with the budget for one month. The
+summary rows' over / under compares the actual last 12 months' spending + annual expenses with the
+budget's.
 
 ## Compound growth
 
@@ -95,7 +120,7 @@ monthly needed    = (cost − balance·(1+i)^n)·i ÷ ((1+i)^n − 1)       (0 i
 ## Retirement income
 
 All in today's dollars. Let `a` be the primary partner's retirement age, `r` the return, `f`
-inflation, `w` the yearly withdrawal rate. Each other partner retires at their own age if one is
+inflation, `w` an account's yearly withdrawal rate (its own, or the default). Each other partner retires at their own age if one is
 set, otherwise in the same year as the primary partner (their age today plus `a − primary age
 today`). For each partner, `yrs = their retirement age − their age today`; for investments, `yrs`
 is the time until the last partner retires.
@@ -107,9 +132,21 @@ balance at retirement = growth(balance today, monthly addition, round(yrs·12), 
 monthly income        = balance at retirement ÷ (1+f)^yrs × w ÷ 12
 ```
 
-Retirement accounts use the general return `r`. Investments take their balance at retirement from
-the [month-by-month balances](#balances-over-time) (their own return, planner contributions and any
-overflow from full savings accounts). With fixed contributions this equals the growth formula above.
+Retirement accounts use the general return `r`. Investments and the savings account (not the
+emergency fund) take their balance at retirement from the
+[month-by-month balances](#balances-over-time) (their own return or interest, budget contributions
+and any overflow from full savings accounts). With fixed contributions this equals the growth
+formula above.
+
+### Saved by retirement
+
+```
+put in by retirement  = Σ (balance today + every contribution until retirement)
+total at retirement   = Σ balance at retirement
+…in today's $         = Σ balance at retirement ÷ (1+f)^yrs
+```
+
+over the retirement accounts, investments and savings account.
 
 ### Pensions
 
@@ -142,7 +179,7 @@ Security starts".
 ### Totals and the gap
 
 ```
-after tax                     = (pensions + accounts + investments + Social Security started) × (1 − tax rate)
+after tax                     = (pensions + accounts + investments + savings + Social Security started) × (1 − tax rate)
 once all Social Security starts = the same with every benefit included
 gap / surplus                 = after-tax income − projected spending in the first retired year
 ```
@@ -153,8 +190,8 @@ spending switches to retirement, is the **latest** of these; the breakdown and t
 year.
 
 Year by year (Spending Over Time), each partner's pay stops in their own first retired year and
-their pensions, accounts and (once claimed) Social Security start; investments and "other income"
-switch over when everyone has retired.
+their pensions, accounts and (once claimed) Social Security start; investments, the savings account
+and "other income" switch over when everyone has retired.
 
 ## Spending over time
 
@@ -165,9 +202,8 @@ children home  = children whose graduation (year + month/12) is later than y + 0
 share gone     = (all children − children home) ÷ all children      (0 with no children)
 category       = planned × max(0, 1 + share gone × kids-gone %)
                  × max(0, 1 + retired %)          (once retired)
-living         = Σ categories + ticked non-tax annual and 1-time costs − ticked credits
-                 (only those marked in_retirement once retired)
-spending       = living + tax set-aside (in_retirement ones once retired) + health insurance (once retired)
+living         = Σ categories − ticked credits (only those marked in_retirement once retired)
+spending       = living + annual expenses + health insurance (once retired)
                  + emergency costs the emergency funds can't cover
 savings        = that year's contributions from the month-by-month balances (529s for children
                  still home, savings unless stopped by retirement, investments until retirement)
