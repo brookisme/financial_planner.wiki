@@ -98,12 +98,13 @@ and [Categories](Categories).
 
 ## 7. Explore
 
-Click **Back to the budget**. Start with the strip at the top (income, spending, savings, taxes,
-left over), then try changing a number in the [Monthly Planner](Monthly-Planner). See
+Click **Back to the budget**. Start with the summary row at the top (income, spending, savings,
+annual expenses, left over) and the [Spending](Spending) section, then try changing a number in
+[Budgeting](Budgeting) and save it as a budget. See
 [Tour of the App](Tour-of-the-App).
 
 ## What next
 
-- Save a few [scenarios](Scenarios-and-Sharing) and compare them.
+- Save a few [budgets](Budgeting#budgets) and compare them.
 - Put a [desktop shortcut](Desktop-App) on your computer.
 - Read [Privacy and Safety](Privacy-and-Safety).
