@@ -18,7 +18,7 @@ income each year.
 
 35 years starting this year. Each year shows:
 
-- **Blue bar**: spending (living costs, taxes set aside, retiree health insurance).
+- **Blue bar**: spending (living costs, annual expenses, retiree health insurance).
 - **Green bar** on top: savings and investing.
 - **Dark line**: take-home income (pay, then retirement income after tax).
 - **Dashed markers**: when each child finishes high school and when you retire.
@@ -36,8 +36,8 @@ Hover a year for the breakdown, everyone's ages and what's left over.
 ![The life-stages table](assets/future-stages.png)
 
 One row per life stage: today, each child out of the house (the year after graduating), retired,
-and "all Social Security started" if that's later. Columns: year, ages, living costs, taxes, health
-insurance, savings, total out, income and what's left over.
+and "all Social Security started" if that's later. Columns: year, ages, living costs, annual expenses,
+health insurance, savings, total out, income and what's left over.
 
 ## Savings balances
 
@@ -71,12 +71,12 @@ retirement, transportation −20%. **Reset these guesses** returns to the starti
 ## What's built in
 
 - Each child's 529 contribution stops at their high-school graduation.
-- Savings accounts marked `stops_at_retirement`, investment contributions, and credits or costs
-  **not** marked `in_retirement` stop when you retire.
-- Contributions set as "% left" are worked out again each year from that year's left-over.
+- Savings accounts marked `stops_at_retirement`, investment contributions, and credits **not** marked
+  `in_retirement` stop when you retire.
+- Contributions set as "% left" or "rest" are worked out again each year from that year's left-over.
 - Emergency costs come out of the emergency fund; the tooltip shows any part it can't cover, which
   counts as spending that year.
-- Taxes marked `in_retirement` (e.g. property tax) continue.
+- The budget's annual expenses continue in retirement.
 - Income before retirement is today's take-home pay, keeping pace with inflation plus each
   partner's yearly raise.
 
