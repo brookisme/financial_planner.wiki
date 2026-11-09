@@ -255,16 +255,15 @@ Details and examples: [Data Sources](Data-Sources).
 |---|---|---|
 | `name` | (required) | Unique. |
 | `kind` | `spending` | `spending`, `annual`, `one_time`, `emergency`, `credit` or `ignore`. |
-| `group` | `Other` | Planner heading. |
+| `group` | `Other` | Heading in Spending and Budgeting. |
 | `flexible` | `false` | Trimmed by "Try 10% less". |
 | `kids_gone_pct` | `0` | % change once all children are out. |
 | `retired_pct` | `0` | % change after retiring. |
-| `default_on` | `false` | Costs (annual / one_time / emergency) and credits: counted by default. |
-| `in_retirement` | `false` | Costs and credits: continues after retiring. |
-| `tax` | `false` | Accepted for older plans; no longer used. |
+| `default_on` | `false` | Credit only: ticked (subtracted) by default. |
+| `in_retirement` | `false` | Credit only: continues after retiring. |
 | `offsets` | none | Credit only: a spending or cost category it reduces. |
-| `label` | none | Toggle text. |
-| `note` | none | Small print. |
+| `label` | none | Credit only: text shown for it. |
+| `note` | none | Credit only: small print. |
 
 Details: [Categories](Categories).
 
