@@ -90,12 +90,13 @@ withdrawal rate.
 
 ### Investments
 
-Brokerage / stock accounts from [Settings › Savings & income](Settings-Editor#savings--income):
+Stock and bond accounts from [Settings › Savings & income](Settings-Editor#savings--income):
 
 - **Balance today** and its **own return rate** (separate from the presets; 0% means off until you
   pick one).
 - **Adding per month** comes from the investment's line in the [planner](Monthly-Planner#savings) and
-  stops at retirement.
+  stops at retirement. A "% left" line adds a different amount each year, and full savings accounts
+  can send their contributions here too (the panel says which).
 - The panel fades until there's a balance or a monthly amount, and warns when the return is below
   inflation (the money loses buying power).
 
