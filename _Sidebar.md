@@ -8,12 +8,12 @@
 
 **Using the app**
 - [Tour of the App](Tour-of-the-App)
-- [Monthly Planner](Monthly-Planner)
-- [Explore Spending](Explore-Spending)
+- [Spending](Spending)
+- [Budgeting](Budgeting)
 - [College 529s](College-529s)
 - [Retirement](Retirement)
 - [Spending Over Time](Spending-Over-Time)
-- [Scenarios and Sharing](Scenarios-and-Sharing)
+- [Sharing](Sharing)
 
 **Setting up your plan**
 - [Plan Folder](Plan-Folder)
