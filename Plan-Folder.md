@@ -26,7 +26,7 @@ MyFinancialPlan/
     rules.yaml             # categorization rules
   data/                    # your CSV exports
   .financial_planner/
-    state.json             # planner edits and saved scenarios
+    state.json             # page edits, saved budgets and presets
   pixi.toml                # optional, see Installation
 ```
 
@@ -78,8 +78,9 @@ You can also upload files from **Settings › Data sources**.
 
 ## App state
 
-`.financial_planner/state.json` keeps what you change on the page (planner amounts, sliders,
-toggles) and your saved [scenarios](Scenarios-and-Sharing). Delete it to start fresh. It's separate
+`.financial_planner/state.json` keeps what you change on the page (budget amounts, sliders,
+toggles), your saved [budgets](Budgeting#budgets), the summary-row and chart choices, and your
+return / inflation presets. Delete it to start fresh. It's separate
 from `config/` so your settings stay clean.
 
 ## Which plan opens
@@ -92,5 +93,5 @@ from `config/` so your settings stay clean.
 
 ## Backing up and moving
 
-Copy the whole folder. It's self-contained: config, data, state and scenarios move together. Keep
+Copy the whole folder. It's self-contained: config, data, state and budgets move together. Keep
 backups private ([Privacy and Safety](Privacy-and-Safety)).
