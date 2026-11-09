@@ -9,7 +9,7 @@ updates immediately.
 - [Credits and reimbursements](#credits-and-reimbursements)
 - [Income](#income)
 - [Savings](#savings)
-- [Yearly and one-time costs](#yearly-and-one-time-costs)
+- [Annual, 1-time and emergency costs](#annual-1-time-and-emergency-costs)
 - [Buttons](#buttons)
 - [Tips](#tips)
 
@@ -29,7 +29,7 @@ Categories are grouped under headings (e.g. Essentials, Flexible) set by each ca
 ([Categories](Categories)). Within a group they're sorted by size. **Total regular spending** is at
 the bottom.
 
-Only **regular** categories appear here. One-time costs, credits and ignored categories are handled
+Only **regular** categories appear here. Annual, 1-time and emergency costs, credits and ignored categories are handled
 below or not at all ([Categories](Categories#kinds)).
 
 ## Credits and reimbursements
@@ -54,21 +54,40 @@ take-home pay in [Settings › Household](Settings-Editor#household).
 
 One row per:
 - child's **529** contribution (also editable on that child's [529 card](College-529s)),
-- **savings** account ([Settings › Savings & income](Settings-Editor#savings--income)),
-- **investment** account (feeds the investment's balance in [Retirement](Retirement#investments)).
+- **savings account** and **emergency fund** ([Settings › Savings & income](Settings-Editor#savings--income)),
+- **stocks** and **bonds** account (feeds the investment's balance in [Retirement](Retirement#investments)).
 
-## Yearly and one-time costs
+Each row has a **$/mo | % left** switch:
+
+- **$/mo**: a fixed amount every month.
+- **% left**: a share of what is left each month after spending, taxes and all the fixed amounts,
+  kept between an optional **min** and **max**. The amount it works out to today is shown beside
+  it. In [Spending over time](Spending-Over-Time) it is worked out again each year, so it grows
+  when the kids leave home or pay goes up. Several % rows each take their share of the same
+  amount.
+
+Savings accounts and emergency funds show their balance today. With a **max balance**, the note
+says the year it is reached (or that it won't be at this rate) and which investment gets the
+contributions after that.
+
+## Annual, 1-time and emergency costs
 
 ![Yearly and one-time cost toggles](assets/planner-one-time.png)
 
-Irregular costs (property tax, income tax payments, a big purchase) are kept out of the averages so
-they don't distort the regular budget. Each **one-time** category gets a toggle showing its monthly
-equivalent (total over the window ÷ months).
+Irregular costs are kept out of the averages so they don't distort the regular budget. Each gets a
+toggle showing its monthly equivalent (total over the window ÷ months), in one of three boxes:
 
-- Tick it to set that amount aside each month.
-- **Tax** one-time categories count in the strip's **Tax set-aside**; the others count in
-  **Spending**.
-- A credit nested under a one-time cost (e.g. "Subtract the federal refund") reduces it; the line
+- **Annual expenses** (`annual`): yearly bills such as income and property tax.
+- **1-time purchases** (`one_time`): furniture, appliances.
+- **Emergency fund costs** (`emergency`): repairs and other surprises. These are paid from the
+  emergency fund, not the monthly budget. Only what the fund can't cover comes out of the month
+  ([Spending over time](Spending-Over-Time) shows when). With no emergency fund they count as
+  spending.
+
+- Tick one to count it.
+- **Tax** annual expenses and purchases count in the strip's **Tax set-aside**; the others count
+  in **Spending**.
+- A credit nested under a cost (e.g. "Subtract the federal refund") reduces it; the line
   shows the **Net** result. It's disabled while its parent is off.
 
 ## Buttons
