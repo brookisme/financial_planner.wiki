@@ -31,8 +31,8 @@ for how the files are organized.
 | `plan` | config.yaml | Titles and time window |
 | `household` | config.yaml | Partners and children |
 | `other_income_monthly` | config.yaml | Other take-home income |
-| `savings` | config.yaml | Monthly savings transfers |
-| `investments` | config.yaml | Brokerage / stock accounts |
+| `savings` | config.yaml | Savings accounts and emergency funds |
+| `investments` | config.yaml | Stock and bond accounts |
 | `assumptions` | config.yaml | Retirement and college assumptions |
 | `sources` | sources.yaml | CSV layouts |
 | `categories` | categories.yaml | Categories |
@@ -117,41 +117,72 @@ household:
 
 | Field | Default | Meaning |
 |---|---|---|
-| `name` | (required) | Prefer generic (Child 1). |
+| `name` | `Child 1`, `Child 2`… | By position when empty. Prefer generic names. |
 | `id` | slug of name | Stable key. |
 | `age` | (required) | Age today. |
 | `hs_graduation` | estimated | High-school graduation `YYYY-MM`. If empty: June of the year they reach `graduation_age` (counting from `plan.today`). |
-| `college_529` | `{balance: 0, monthly: 0}` | Balance today and contribution per month. |
+| `college_529` | `{balance: 0, monthly: 0}` | `balance` today plus the [contribution fields](#contributions). Contributions stop at graduation. |
 | `school` | `public` | A key in `assumptions.college.schools`. |
 | `note` | `''` | Extra text on the 529 card. |
 
 ```yaml
   children:
-    - {name: Child 1, age: 12, college_529: {balance: 38500, monthly: 500}, school: public}
+    - {age: 12, college_529: {balance: 38500, monthly: 500}, school: public}       # "Child 1"
+    - {name: Casey, age: 7, college_529: {balance: 12400, left_pct: 10, max_monthly: 600}}
 ```
 
 ## other_income_monthly
 
 A number (default `0`): other take-home income per month.
 
+## contributions
+
+Every 529, savings account and investment uses the same contribution fields:
+
+| Field | Default | Meaning |
+|---|---|---|
+| `monthly` | `0` | A fixed amount per month (used when `left_pct` is empty). |
+| `left_pct` | none | Instead of a fixed amount: this % of what is left each month after spending, taxes and every fixed contribution. Each % line takes its share of the same amount. |
+| `min_monthly` | none | With `left_pct`: put in at least this much, even when nothing is left. |
+| `max_monthly` | none | With `left_pct`: put in at most this much. |
+
 ## savings
+
+Savings accounts and emergency funds, plus the [contribution fields](#contributions).
 
 | Field | Default | Meaning |
 |---|---|---|
 | `name` | (required) | Label in the planner. |
 | `id` | slug of name | Stable key. |
-| `monthly` | `0` | Per month. |
+| `type` | `savings` | `savings` or `emergency`. Costs in `emergency` categories are paid from emergency funds. |
+| `balance` | `0` | Balance today. |
+| `max_balance` | none | Once the balance reaches it, contributions go to `overflow_to` instead. |
+| `overflow_to` | the first investment | Investment `id` that gets contributions past the max. |
+| `return_pct` | `0` | Yearly interest. |
 | `stops_at_retirement` | `true` | Stop contributions at retirement. |
 
 ## investments
+
+Stock and bond accounts, plus the [contribution fields](#contributions). Contributions stop at
+retirement.
 
 | Field | Default | Meaning |
 |---|---|---|
 | `name` | `Investments` | Label. |
 | `id` | slug of name | Stable key. |
+| `type` | `stocks` | `stocks` or `bonds`. |
 | `balance` | `0` | Balance today. |
 | `return_pct` | `0` | Its own yearly return; 0 = off until you choose one. |
-| `monthly` | `0` | Added each month until retirement (shown in the planner's Savings). |
+
+```yaml
+savings:
+  - {name: Savings account, balance: 6000, monthly: 300}
+  - {name: Emergency fund, type: emergency, balance: 9000, max_balance: 20000, overflow_to: bonds,
+     left_pct: 20, min_monthly: 200, max_monthly: 1000}
+investments:
+  - {name: Stocks, id: stocks, balance: 22000, return_pct: 6, monthly: 300}
+  - {name: Bonds, id: bonds, type: bonds, balance: 8000, return_pct: 4}
+```
 
 ## assumptions.retirement
 
@@ -222,15 +253,15 @@ Details and examples: [Data Sources](Data-Sources).
 | Field | Default | Meaning |
 |---|---|---|
 | `name` | (required) | Unique. |
-| `kind` | `spending` | `spending`, `one_time`, `credit` or `ignore`. |
+| `kind` | `spending` | `spending`, `annual`, `one_time`, `emergency`, `credit` or `ignore`. |
 | `group` | `Other` | Planner heading. |
 | `flexible` | `false` | Trimmed by "Try 10% less". |
 | `kids_gone_pct` | `0` | % change once all children are out. |
 | `retired_pct` | `0` | % change after retiring. |
-| `default_on` | `false` | One-time / credit: counted by default. |
-| `in_retirement` | `false` | One-time / credit: continues after retiring. |
-| `tax` | `false` | One-time: part of the tax set-aside. |
-| `offsets` | none | Credit only: a spending or one-time category it reduces. |
+| `default_on` | `false` | Costs (annual / one_time / emergency) and credits: counted by default. |
+| `in_retirement` | `false` | Costs and credits: continues after retiring. |
+| `tax` | `false` | Annual / one_time: part of the tax set-aside. |
+| `offsets` | none | Credit only: a spending or cost category it reduces. |
 | `label` | none | Toggle text. |
 | `note` | none | Small print. |
 
