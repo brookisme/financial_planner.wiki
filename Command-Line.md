@@ -90,8 +90,8 @@ Pack the whole plan into one `.zip` to share.
 financial_plan export [DIR] [-o FILE] [--no-state]
 ```
 
-Default file name: `<title> <date>.zip` in the current folder. `--no-state` leaves out planner
-edits and saved scenarios.
+Default file name: `<title> <date>.zip` in the current folder. `--no-state` leaves out budget
+edits, saved budgets and presets.
 
 ## import
 
