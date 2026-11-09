@@ -35,16 +35,15 @@ the purchase; they reduce it.
 |---|---|---|---|
 | `name` | (required) | all | Unique name. |
 | `kind` | `spending` | all | See [Kinds](#kinds). |
-| `group` | `Other` | spending | Planner heading (Essentials, Flexible…). Groups appear in the order they first occur. |
+| `group` | `Other` | spending | Heading in Spending and Budgeting (Essentials, Flexible…). Groups appear in the order they first occur. |
 | `flexible` | `false` | spending | Trimmed by "Try 10% less on flexible spending". |
 | `kids_gone_pct` | `0` | spending | % change once all children have left home. |
 | `retired_pct` | `0` | spending | % change after retiring (on top of kids-gone). |
-| `default_on` | `false` | annual, one_time, emergency, credit | Ticked by default. |
-| `in_retirement` | `false` | annual, one_time, emergency, credit | Continues after retiring. |
-| `tax` | `false` | annual, one_time | Accepted for older plans; no longer used. |
+| `default_on` | `false` | credit | Ticked (subtracted) by default. |
+| `in_retirement` | `false` | credit | Continues after retiring. |
 | `offsets` | none | credit | The category this credit reduces (see below). |
-| `label` | | costs, credit | Text for the toggle, e.g. "Set aside for property tax". |
-| `note` | | costs, credit | Small print next to the toggle. |
+| `label` | | credit | Text shown for the credit, e.g. "Subtract the federal refund". |
+| `note` | | credit | Small print next to it. |
 
 ## Credits and what they offset
 
@@ -68,11 +67,11 @@ Credits stop at retirement unless `in_retirement: true`.
 
 Make tax payments `annual`. Their yearly totals become the starting entries of each budget's
 [annual expenses list](Budgeting#annual-expenses), and Spending shows them under "Annual, 1-time &
-emergency". (`tax: true` is still accepted but no longer changes anything.)
+emergency".
 
 ```yaml
-- {name: Income tax, kind: annual, tax: true, default_on: true}            # stops at retirement
-- {name: Property tax, kind: annual, tax: true, in_retirement: true}       # continues
+- {name: Income tax, kind: annual}
+- {name: Property tax, kind: annual}
 ```
 
 ## Groups and flexible spending
