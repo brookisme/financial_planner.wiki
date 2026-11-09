@@ -69,7 +69,7 @@ Optional, to narrow a rule:
 ![The rule dialog with a live preview](assets/rule-dialog.png)
 
 Opened by clicking a transaction (in [Settings › Categorize](#the-categorize-tab), or in
-[Explore Spending](Explore-Spending#recategorize-mode) with Recategorize on), or with **New rule**.
+[Explore Spending](Spending#recategorize-mode) with Recategorize on), or with **New rule**.
 
 1. The transaction is summarized at the top with its current category and why it has it.
 2. **Category**: pick one, or **New category…** (name + kind).
@@ -133,7 +133,7 @@ rule caught.
 3. **Frequent merchants**: one `contains` or `matches` rule each covers dozens of rows.
 4. **Use the bank's categories** (`category_map`) as a safety net.
 5. **Pin oddities** with just-this-transaction rules.
-6. Check [Explore Spending](Explore-Spending) for anything that looks off.
+6. Check [Spending](Spending) for anything that looks off.
 
 ## Examples
 
