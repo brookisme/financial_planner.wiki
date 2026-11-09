@@ -6,23 +6,21 @@ A one-page map of the screen. Each section has its own page with the details.
 
 - [Layout](#layout)
 - [The header](#the-header)
-- [The summary strip](#the-summary-strip)
+- [The summary rows](#the-summary-rows)
 - [The sections](#the-sections)
 - [How changes are saved](#how-changes-are-saved)
 - [Colors and conventions](#colors-and-conventions)
 
 ## Layout
 
-![Header, scenarios bar and summary strip](assets/header-strip.png)
-
 From top to bottom:
 
 1. **Header**: title, the data window (e.g. "Jan 25 – Dec 25 data"), section links, **Help**, the
    **Auto / Light / Dark** switch and the **gear (Settings)**.
-2. **Scenarios bar**: save, switch, compare and share named sets of settings.
-3. **Summary strip**: one month on paper.
-4. **Monthly planner**, **Explore spending**, **College 529s** (only if you have children),
-   **Retirement**, **Spending over time**.
+2. **Summary rows**: the last 12 months as they actually were, plus any budgets you choose to show.
+3. **Spending**: what your transactions show (actuals).
+4. A divider, then **Budgeting**: your plan, saved as budgets.
+5. **College 529s** (only if you have children), **Retirement**, **Spending over time**.
 
 ## The header
 
@@ -36,31 +34,43 @@ From top to bottom:
 Banners under the header warn about problems: a CSV that couldn't be read, no transactions yet, or
 a config error (with a link to fix it).
 
-## The summary strip
+## The summary rows
+
+![The summary rows: actual last 12 months and a budget](assets/header-strip.png)
+
+The first row is always **the last 12 months, actual**: your category averages, ticked credits and
+annual costs from the data. Each row has five figures:
 
 | Figure | Meaning |
 |---|---|
 | **Take-home income** | Everyone's take-home pay plus other income, per month. |
-| **Spending** | Planned regular spending, minus credits you've ticked, plus annual and 1-time costs you've ticked (not taxes). Emergency costs are paid from the emergency fund. |
-| **Savings** | 529s, savings accounts, emergency funds and investing. |
-| **Tax set-aside** | Tax costs you've ticked (e.g. income tax), net of nested refunds. Shows "off" if none are ticked. |
-| **Left over each month** | Income − spending − savings − tax set-aside, with the yearly figure below. Green if positive, red if short. |
+| **Spending** | Regular spending minus ticked credits. Emergency costs are paid from the emergency fund. |
+| **Savings** | 529s, savings accounts, emergency funds and investing (from your contributions in Budgeting; the data can't reliably tell a savings transfer from other transfers). |
+| **Annual expenses** | The annual list ÷ 12 (yearly figure below). |
+| **Left over each month** | Income − spending − savings − annual expenses, with the yearly figure below. |
+
+- **Compare with** (right of the actual row): pick **12-mo avg** or a saved budget to see whether
+  the last 12 months were **over** (red) or **under** (green) it, in $ and %, on spending plus annual
+  expenses.
+- **+ Show a budget** adds a row for any saved budget (or your current, unsaved edits). Budget rows
+  have a dashed outline and say **planned**; each shows how the actual months compare with it. **×**
+  hides a row. Your choices are remembered.
 
 ## The sections
 
 | Section | Page |
 |---|---|
-| Scenarios bar | [Scenarios and Sharing](Scenarios-and-Sharing) |
-| Monthly planner | [Monthly Planner](Monthly-Planner) |
-| Explore spending | [Explore Spending](Explore-Spending) |
+| Spending | [Spending](Spending) |
+| Budgeting (and budgets) | [Budgeting](Budgeting) |
 | College 529s | [College 529s](College-529s) |
 | Retirement | [Retirement](Retirement) |
 | Spending over time | [Spending Over Time](Spending-Over-Time) |
 
 ## How changes are saved
 
-- **Numbers you change on the page** (planner amounts, sliders, toggles) are saved automatically in
-  the plan folder (`.financial_planner/state.json`). They're there next time, in any browser.
+- **Numbers you change on the page** (budget amounts, sliders, toggles), saved budgets and presets
+  are saved automatically in the plan folder (`.financial_planner/state.json`). They're there next
+  time, in any browser. (Which retirement cards are folded is remembered per browser.)
 - **Settings** (gear) are saved to the YAML files in `config/`. They become the *starting values*;
   "Reset" buttons return to them.
 - If you change a setting that you never edited on the page, the page follows the new setting.
