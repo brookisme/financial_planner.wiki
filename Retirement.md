@@ -5,7 +5,9 @@ probably spend in retirement.
 
 ## Contents
 
+- [Budget buttons](#budget-buttons)
 - [Retirement age](#retirement-age)
+- [Saved by retirement](#saved-by-retirement)
 - [The income breakdown](#the-income-breakdown)
 - [The chart](#the-chart)
 - [The table](#the-table)
@@ -13,27 +15,46 @@ probably spend in retirement.
   - [Pensions](#pensions)
   - [Retirement accounts](#retirement-accounts)
   - [Investments](#investments)
+  - [Savings account](#savings-account)
   - [Social Security](#social-security)
+- [Folding the cards](#folding-the-cards)
 - [Assumptions](#assumptions)
 - [Today's dollars](#todays-dollars)
 - [Limitations](#limitations)
+
+## Budget buttons
+
+The **Budget** buttons at the top are the same as in [Budgeting](Budgeting#budgets): switching here
+switches everywhere. Retirement uses the budget's savings (stocks, bonds, savings account), so
+switching budgets changes the numbers here.
 
 ## Retirement age
 
 The big slider is the **first partner's** retirement age; the chart and table follow it. The line
 next to it shows the year and how many years from now.
 
-Each other partner has their own slider below it. By default **same year as …** is ticked, so they
-retire in the same calendar year and their age follows from their age today. Untick it (or just
-move their slider) to give them their own retirement age. Their pay stops, and their pensions,
+Each other partner has their own slider below it. By default **lock: retire the same year as …** is
+ticked: both retire in the same calendar year, and moving **either** slider moves both. Untick it to
+give them their own retirement age. Their pay stops, and their pensions,
 accounts and Social Security start, in their own year. Spending switches to retirement (health
 insurance, retirement changes, savings stop) once **everyone** has retired, and the breakdown below
 shows income from that year. To set a starting age in the config, use `retirement_age` in
 **Settings › Household**.
 
-## The income breakdown
+## Saved by retirement
 
-![Retirement age slider, income breakdown, chart and table](assets/retirement.png)
+![Retirement ages, savings totals and income breakdown](assets/retirement.png)
+
+Just under the sliders, for the retirement accounts, stocks, bonds and the savings account:
+
+- **Put in by retirement**: balances today plus every contribution until the last partner retires
+  (including "% left" and "rest" amounts, and anything a full savings account sends on).
+- **Estimated total at retirement**: what those accounts grow to with their returns, in that year's
+  dollars, and in today's dollars beside it.
+
+Pensions and Social Security aren't savings, so they aren't included.
+
+## The income breakdown
 
 For the chosen age:
 
@@ -42,7 +63,7 @@ For the chosen age:
    ([Spending Over Time](Spending-Over-Time#retirement-costs)) and **after tax**.
 3. **After tax, once all Social Security starts**, if someone claims later than retiring.
 4. **Projected spending in retirement** from [Spending Over Time](Spending-Over-Time): children gone,
-   retirement changes, health insurance, and taxes that continue (e.g. property tax).
+   retirement changes, health insurance and annual expenses.
 5. **Gap / surplus** at retirement and from the year all Social Security has started, with "% covered".
 
 ## The chart
@@ -52,6 +73,7 @@ For the chosen age:
   - Your accounts: green.
   - Other partners' accounts: purple.
   - Investments: orange.
+  - Savings account: gray.
   - Social Security: yellow.
 - A **dashed outline** on top is Social Security that starts *later* than retiring.
 - **Solid dark marks**: projected retirement spending for that age.
@@ -66,11 +88,11 @@ long-run gap. Click a row to pick that age.
 
 ## Income sources
 
-Each has a panel on the right. Untick a panel's checkbox to leave it out (it fades).
+Each has a card on the right, under **Assumptions**. Untick a pension's or account's checkbox to leave
+it out (it fades). Every account card has its own **Yearly withdrawal** slider: the share of the
+balance taken each year for living expenses. It starts at the default rate set in Assumptions.
 
 ### Pensions
-
-![Pension, account and investment panels](assets/retirement-panels.png)
 
 From [Settings › Household](Settings-Editor#household) (`pensions` in the config):
 
@@ -86,7 +108,7 @@ From [Settings › Household](Settings-Editor#household) (`pensions` in the conf
 
 401(k), 403(b), IRA and similar: **balance today** and **adding per month** (contributions continue
 until retirement). The balance grows at the investment return and becomes monthly income at the
-withdrawal rate.
+account's withdrawal rate.
 
 ### Investments
 
@@ -94,11 +116,19 @@ Stock and bond accounts from [Settings › Savings & income](Settings-Editor#sav
 
 - **Balance today** and its **own return rate** (separate from the presets; 0% means off until you
   pick one).
-- **Adding per month** comes from the investment's line in the [planner](Monthly-Planner#savings) and
-  stops at retirement. A "% left" line adds a different amount each year, and full savings accounts
-  can send their contributions here too (the panel says which).
+- **Adding per month** comes from the investment's line in [Budgeting › Savings](Budgeting#savings)
+  and stops at retirement. A "% left" or "rest" line adds a different amount each year, and full
+  savings accounts can send their contributions here too (the card says which).
+- **Yearly withdrawal**: its own rate.
 - The panel fades until there's a balance or a monthly amount, and warns when the return is below
   inflation (the money loses buying power).
+
+### Savings account
+
+Your savings account (not the emergency fund) becomes retirement income too: its balance today and
+interest come from [Settings › Savings & income](Settings-Editor#savings--income), its monthly amount
+from [Budgeting › Savings](Budgeting#savings), and it has its own **Yearly withdrawal**. Contributions
+stop at retirement unless it's set not to.
 
 ### Social Security
 
@@ -110,15 +140,25 @@ Stock and bond accounts from [Settings › Savings & income](Settings-Editor#sav
   at retirement if that's later.
 - Claiming at 62 pays 70% of the age-67 amount; waiting until 70 pays 124%.
 
+## Folding the cards
+
+![Retirement cards, three of them folded](assets/retirement-panels.png)
+
+Every card on the right has a **▾ / ▸** button: fold it down to its title line so a change in a lower
+card is visible in the chart without scrolling. **Collapse Settings / Expand Settings** in the Budget
+bar folds or opens them all. Folded cards are remembered in that browser.
+
 ## Assumptions
+
+The top card on the right.
 
 | Setting | Meaning |
 |---|---|
 | **Yearly raise** (per partner) | Raise above inflation until retirement. 0% = pay keeps pace with inflation. Also grows final-pay pensions. |
-| **Presets** | Pessimistic 4.5% / 3.5%, Mid 5.5% / 3%, Optimistic 7% / 2.5% (return / inflation) by default. |
+| **Presets** | Click one to set return and inflation. **Edit presets** lets you change any label, return or inflation, add or remove presets (the starting ones too) or keep none. Starts as Pessimistic 4.5% / 3.5%, Mid 5.5% / 3%, Optimistic 7% / 2.5%; saved with the plan. |
 | **Investment return** | Growth of retirement accounts. |
 | **Inflation** | Used to convert to today's dollars. |
-| **Yearly withdrawal from savings** | Share of balances taken each year in retirement (4% is a common rule of thumb). |
+| **Default yearly withdrawal** | Share of balances taken each year for accounts without their own rate (4% is a common rule of thumb). |
 | **Reset retirement inputs** | Back to the starting values from your settings. |
 
 ## Today's dollars
@@ -130,5 +170,5 @@ estimates are treated as today's dollars.
 ## Limitations
 
 - One flat tax rate; no early-withdrawal penalties, required minimum distributions or Medicare costs.
-- Withdrawals are a fixed percentage; the model doesn't run balances down over time.
+- Withdrawals are a fixed percentage of each account; the model doesn't run balances down over time.
 - Spending switches to retirement only once the last partner has retired.
