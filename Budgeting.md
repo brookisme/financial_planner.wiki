@@ -9,6 +9,7 @@ and compare them.
 - [Budgets](#budgets)
 - [The category table](#the-category-table)
 - [Credits and reimbursements](#credits-and-reimbursements)
+- [Folding the cards](#folding-the-cards)
 - [Below the table](#below-the-table)
 - [Income](#income)
 - [Savings](#savings)
@@ -63,6 +64,12 @@ to subtract it.
 
 Whether each starts ticked comes from `default_on`.
 
+## Folding the cards
+
+Each card on the right (Income, Savings, Annual expenses, Emergency fund costs) has a **▾ / ▸** button
+that folds it to its title line. **Collapse Settings / Expand Settings** in the Budgets bar folds or
+opens them all. Folded cards are remembered in that browser.
+
 ## Below the table
 
 Each line has Planned, Compare and Difference too:
@@ -81,9 +88,9 @@ take-home pay in [Settings › Household](Settings-Editor#household).
 
 ## Savings
 
-One row per child's **529**, **savings account**, **emergency fund**, **stocks** and **bonds**
-account ([Settings › Savings & income](Settings-Editor#savings--income)). Each row chooses how much
-goes in:
+One row per child's **529**, **retirement account**, **savings account**, **emergency fund**,
+**stocks** and **bonds** account ([Settings › Household](Settings-Editor#household) and
+[Savings & income](Settings-Editor#savings--income)). Each row chooses how much goes in:
 
 | Choice | Puts in |
 |---|---|
@@ -93,6 +100,17 @@ goes in:
 
 In [Spending over time](Spending-Over-Time) and [Retirement](Retirement), % and rest rows are worked
 out again each year, so they grow when the kids leave home or pay goes up.
+
+**Retirement accounts** are **pre-tax** (a 401k / 403b: the money comes out of pay before
+take-home) or **post-tax** (a Roth IRA from take-home pay):
+
+- **Pre-tax** rows on **$/mo** come out of pay. They don't change what's left over, and they aren't
+  in the savings total or the monthly total (your take-home is already after them). The summary
+  rows show them as "plus $… pre-tax from pay".
+- **Pre-tax** rows on **% left** or **rest**, and every **post-tax** row, work like any other row:
+  they take their share of the left-over.
+- An **employer match** (set in Settings) is added to the balance on top; it isn't budget money.
+- Contributions stop when that partner retires.
 
 Savings accounts and emergency funds show their balance today. With a **max balance**, the note says
 the year it is reached (or that it won't be at this rate) and which investment gets the contributions
