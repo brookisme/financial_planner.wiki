@@ -57,7 +57,9 @@ Money coming in that offsets spending (work reimbursements, refunds) is a **cred
 to subtract it.
 
 - A credit that **offsets** a spending category appears under it, followed by a **net** line.
-- A credit with no `offsets` appears below the total.
+- A credit with no `offsets`, or one that offsets an **annual** cost (a tax refund against income
+  tax), appears below the total.
+- Credits against 1-time or emergency costs aren't planned (budgets have no line for those costs).
 
 Whether each starts ticked comes from `default_on`.
 
@@ -122,6 +124,6 @@ fund can't cover comes out of that month. With no emergency fund, it counts as s
 - The same budget buttons sit at the top of [College 529s](College-529s) and
   [Retirement](Retirement). They're one control: switching anywhere switches everywhere (529 and
   retirement savings come from the budget).
-- The summary rows at the top of the page compare the actual last 12 months with any budget
+- The summary rows at the top of the page compare the Actuals (the period selected on the Spending chart) with any budget
   ([Tour of the App](Tour-of-the-App#the-summary-rows)).
 - [Spending](Spending#attach-a-budget) can attach a budget to its chart.
