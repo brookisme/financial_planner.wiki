@@ -16,6 +16,7 @@ for how the files are organized.
 - [other_income_monthly](#other_income_monthly)
 - [savings](#savings)
 - [investments](#investments)
+- [properties](#properties)
 - [assumptions.retirement](#assumptionsretirement)
 - [assumptions.college](#assumptionscollege)
 - [sources](#sources)
@@ -33,6 +34,7 @@ for how the files are organized.
 | `other_income_monthly` | config.yaml | Other take-home income |
 | `savings` | config.yaml | Savings accounts and emergency funds |
 | `investments` | config.yaml | Stock and bond accounts |
+| `properties` | config.yaml | Homes, cars, rentals and their loans |
 | `assumptions` | config.yaml | Retirement and college assumptions |
 | `sources` | sources.yaml | CSV layouts |
 | `categories` | categories.yaml | Categories |
@@ -87,11 +89,15 @@ age. Others retire in the same calendar year unless they have their own `retirem
 
 ### accounts
 
+Plus the [contribution fields](#contributions). Contributions stop when that partner retires, and
+are set per budget in [Budgeting › Savings](Budgeting#savings).
+
 | Field | Default | Meaning |
 |---|---|---|
 | `name` | `Retirement account` | Label. |
 | `balance` | `0` | Balance today. |
-| `monthly` | `0` | Added each month until retirement. |
+| `pre_tax` | `true` | Contributions come out of pay before take-home (a 401k / 403b): a fixed `monthly` doesn't change what's left over each month. With `left_pct` or `rest` it takes its share of the left-over like any other line. `false` (a Roth IRA from take-home): a savings line like the others, counted in the left-over. |
+| `employer_monthly` | `0` | What the employer adds each month (a match), on top. |
 
 ```yaml
 household:
@@ -105,6 +111,7 @@ household:
         - {name: Pension, estimates: {55: 800, 60: 1900, 65: 3400}, service_years_now: 9}
       accounts:
         - {name: Old 401(k), balance: 148000}
+        - {name: Roth IRA, balance: 12000, pre_tax: false, monthly: 250}
     - name: Partner B
       age: 44
       take_home_monthly: 4100
@@ -183,6 +190,37 @@ savings:
 investments:
   - {name: Stocks, id: stocks, balance: 22000, return_pct: 6, monthly: 300}
   - {name: Bonds, id: bonds, type: bonds, balance: 8000, return_pct: 4}
+```
+
+## properties
+
+Homes, cars, rentals and other things you own. See [Property](Property).
+
+| Field | Default | Meaning |
+|---|---|---|
+| `name` | (required) | Label. |
+| `id` | slug of name | Stable key. |
+| `type` | `home` | `home`, `car`, `rental` or `other`. |
+| `value` | `0` | What it's worth today. |
+| `change_pct` | `0` | Yearly change in value (3 for a home; negative loses value). Not used with `life_years`. |
+| `loan` | none | `balance`, `rate_pct` (yearly), `payment_monthly` and an optional `category`: the spending or annual category the payment is in. From the payoff the projections drop the payment from it. The payment must be more than the monthly interest. |
+| `life_years` | none | Lifetime in years (a car). Its value goes down to `end_value` over the years it has left. |
+| `age_years` | `0` | How old it is today; less than `life_years`. |
+| `end_value` | `0` | What it's worth at the end of its life. |
+| `replace` | `true` | Replace it at the end of its life: Budgeting gets a "Replace …" annual expense of (`replace_cost` − `end_value`) ÷ `life_years` a year. |
+| `replace_cost` | `value` | What a replacement costs. |
+| `replace_in_todays_dollars` | `true` | `replace_cost` is today's price and grows with inflation until it's bought. `false`: it's the actual price you expect to pay then (later replacements grow from there). |
+| `rent_monthly` | `0` | Rent per month after its costs (a rental). Income, before and after retiring. |
+
+```yaml
+properties:
+  - name: Home
+    value: 540000
+    change_pct: 3
+    loan: {balance: 286000, rate_pct: 3.25, payment_monthly: 2650, category: Housing}
+  - {name: Minivan, type: car, value: 21000, life_years: 12, age_years: 5, end_value: 4000,
+     replace_cost: 42000}
+  - {name: Rental, type: rental, value: 300000, rent_monthly: 1200}
 ```
 
 ## assumptions.retirement
