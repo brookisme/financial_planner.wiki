@@ -16,7 +16,7 @@ a few settings you enter in the app or in YAML files.
 
 ## What it does
 
-![The summary rows: the actual last 12 months against a budget](assets/header-strip.png)
+![The summary rows: the Actuals against a budget](assets/header-strip.png)
 
 | Section | Answers |
 |---|---|
