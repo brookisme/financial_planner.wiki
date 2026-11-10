@@ -33,7 +33,7 @@ retirement inputs are not part of a budget.)
 | **Name box + Save as new** | Saves the current numbers under that name (Enter works too). |
 | **Update "…"** | Saves your changes into the budget that's showing. |
 | **Delete** | Removes it. Click twice. |
-| **Start from averages** | Everything back to the averages. Click twice. Saved budgets are kept. |
+| **Collapse Settings** | Folds (or opens) the cards on the right; see [Folding the cards](#folding-the-cards). |
 
 The line under the buttons only appears when there's something to say (unsaved changes, or "click
 again"). Budgets are saved in the plan folder (`.financial_planner/state.json`). If a setting such
@@ -44,13 +44,26 @@ as a partner's pay changes later, budgets that never changed that number follow 
 | Column | Meaning |
 |---|---|
 | **Category** | Click the name to see it in [Spending](Spending). |
-| **Planned / mo** | Your number. Starts at the average; type to change it. Changed boxes turn blue. |
+| **Planned / mo** | Your number. Starts at the 12-month average; type to change it. Changed boxes turn blue. The heading is a menu to [fill the column](#filling-planned--mo). |
 | **Compare** | Pick **12-mo avg** or any saved budget in the column heading. Not editable. |
 | **Difference** | Planned minus compare. Green = less spending (or more credit), red = more. |
 
 Categories are grouped by their `group` ([Categories](Categories)) and sorted by size, with
 **Total regular spending** at the bottom. Only regular categories appear; annual costs are in their
 own box ([below](#annual-expenses)).
+
+### Filling Planned / mo
+
+Pick a choice in the **Planned / mo** heading to fill the whole column at once:
+
+| Fill from | Sets each category to |
+|---|---|
+| **Spending chart: …** | Its average over the period the [Spending chart](Spending#periods) shows (a year, the months you selected…; for All data and Typical year: total ÷ months). |
+| **12-mo avg** | Its 12-month average (where every budget starts). |
+| **A saved budget** | That budget's planned amount, and its credit ticks. |
+
+Only the planned categories and credits change; income, savings, annual expenses and emergency
+costs stay as they are. A note under the buttons says what it was filled from.
 
 ## Credits and reimbursements
 
@@ -133,7 +146,6 @@ fund can't cover comes out of that month. With no emergency fund, it counts as s
 
 | Button | What it does |
 |---|---|
-| **Fill from Spending** | Sets Planned / mo to the averages of the period shown in [Spending](Spending#periods) (for All data and Typical year: total ÷ months). |
 | **Reset to averages** | Everything in this section back to the 12-month averages. |
 | **Try 10% less on flexible spending** | Sets every category marked `flexible` to 90% of its average. |
 
