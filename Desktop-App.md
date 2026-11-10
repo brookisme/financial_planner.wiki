@@ -93,6 +93,8 @@ Menu-bar icon › **Check for Updates…**. It checks for a newer release:
 - **Up to date:** it says so and shows your version.
 - **A newer version:** it shows both versions and asks. Click **Update**; it downloads the new
   version (about a minute) and restarts itself. Your plans and settings are untouched.
+- **Just released:** if the new version can't be installed yet (PyPI can take a few minutes to
+  catch up after a release), it says so and keeps running the version you have. Try again later.
 
 The version you're running is shown in the menu ("Financial Planner 0.x.y").
 
