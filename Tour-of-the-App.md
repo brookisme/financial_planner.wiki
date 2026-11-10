@@ -17,7 +17,7 @@ From top to bottom:
 
 1. **Header**: title, the data window (e.g. "Jan 25 – Dec 25 data"), section links, **Help**, the
    **Auto / Light / Dark** switch and the **gear (Settings)**.
-2. **Summary rows**: the last 12 months as they actually were, plus any budgets you choose to show.
+2. **Summary rows**: the Actuals for the period selected on the Spending chart, plus any budgets you choose to show.
 3. **Spending**: what your transactions show (actuals).
 4. A divider, then **Budgeting**: your plan, saved as budgets.
 5. **College 529s** (only if you have children), **Retirement**, **Spending over time**.
@@ -36,22 +36,24 @@ a config error (with a link to fix it).
 
 ## The summary rows
 
-![The summary rows: actual last 12 months and a budget](assets/header-strip.png)
+![The summary rows: the Actuals and a budget](assets/header-strip.png)
 
-The first row is always **the last 12 months, actual**: your category averages, ticked credits and
-annual costs from the data. Each row has five figures:
+The first row is always the **Actuals**: your category averages, **every** credit (money that
+really came in, ticked or not) and annual costs, over the period selected on the
+[Spending chart](Spending#periods). Change the period or drag across months, and the row follows.
+Annual costs are averaged over that period too, so a short period can miss a yearly bill. Each row has five figures:
 
 | Figure | Meaning |
 |---|---|
 | **Take-home income** | Everyone's take-home pay plus other income, per month. |
-| **Spending** | Regular spending minus ticked credits. Emergency costs are paid from the emergency fund. |
+| **Spending** | Regular spending minus credits (the amount is shown below it). In the actual row that's every credit; in a budget row, the credits the budget ticks. Emergency costs are paid from the emergency fund. |
 | **Savings** | 529s, savings accounts, emergency funds and investing (from your contributions in Budgeting; the data can't reliably tell a savings transfer from other transfers). |
 | **Annual expenses** | The annual list ÷ 12 (yearly figure below). |
 | **Left over each month** | Income − spending − savings − annual expenses, with the yearly figure below. |
 
 - **Compare with** (right of the actual row): pick **12-mo avg** or a saved budget to see whether
-  the last 12 months were **over** (red) or **under** (green) it, in $ and %, on spending plus annual
-  expenses.
+  the actuals were **over** (red) or **under** (green) it, in $ and %, on spending plus annual
+  expenses. Like for like: the actual side counts only the credits that budget ticks.
 - **+ Show a budget** adds a row for any saved budget (or your current, unsaved edits). Budget rows
   have a dashed outline and say **planned**; each shows how the actual months compare with it. **×**
   hides a row. Your choices are remembered.
