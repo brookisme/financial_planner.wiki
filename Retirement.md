@@ -52,7 +52,8 @@ Just under the sliders, for the retirement accounts, stocks, bonds and the savin
 - **Estimated total at retirement**: what those accounts grow to with their returns, in that year's
   dollars, and in today's dollars beside it.
 
-Pensions and Social Security aren't savings, so they aren't included.
+Pensions and Social Security aren't savings, so they aren't included. With any
+[property](Property), a third figure shows its **equity at retirement** (worth minus loans).
 
 ## The income breakdown
 
@@ -106,8 +107,9 @@ From [Settings › Household](Settings-Editor#household) (`pensions` in the conf
 
 ### Retirement accounts
 
-401(k), 403(b), IRA and similar: **balance today** and **adding per month** (contributions continue
-until retirement). The balance grows at the investment return and becomes monthly income at the
+401(k), 403(b), IRA and similar: **balance today**, and what's added each month (your contribution,
+set in [Budgeting › Savings](Budgeting#savings), plus any employer match). Contributions stop when
+that partner retires. The balance grows at the investment return and becomes monthly income at the
 account's withdrawal rate.
 
 ### Investments
