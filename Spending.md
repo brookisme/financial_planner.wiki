@@ -57,7 +57,8 @@ Pick **12-mo avg** or any saved budget in **Attach a budget…** (top right of t
 
 The comparison is like for like: **regular spending plus annual costs**, against the budget's
 planned categories plus its annual expenses. Budgets have no line for 1-time purchases, and emergency
-costs come out of the emergency fund, so those are left out. For one category, it compares that
+costs come out of the emergency fund, so those are left out. So are the "Replace …" set-asides for
+[property](Property): that money is put aside, not spent. For one category, it compares that
 category with its planned amount. For credits, more than planned is green.
 
 ## The category card
