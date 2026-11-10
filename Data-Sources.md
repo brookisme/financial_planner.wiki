@@ -14,6 +14,7 @@ description and amount. Nothing about a file's layout is assumed, so any bank or
 - [The bank's own categories](#the-banks-own-categories)
 - [File patterns and new exports](#file-patterns-and-new-exports)
 - [Odd files](#odd-files)
+- [Amazon orders](#amazon-orders)
 - [Full example](#full-example)
 - [Troubleshooting](#troubleshooting)
 
@@ -137,6 +138,47 @@ encoding: latin-1     # if the default (utf-8) shows garbled characters
 ```
 
 Blank lines are ignored. Rows with an unreadable date or amount are skipped and counted in a warning.
+
+## Amazon orders
+
+Banks show Amazon as one charge per shipment ("AMAZON MKTPL*AB12CD"), so it all lands in one
+category. Amazon's own data export lists every item, so the plan can categorize them one by one.
+
+1. On amazon.com go to Account › **Request your data**, pick **Your Orders**, and wait for the
+   email (a few days). Do this for each Amazon login.
+2. **Settings › Data sources › + Add Amazon export**: say whose it is and pick the `.zip`. Only its
+   CSV files are kept (not the delivery photos), in `data/amazon/<whose>/`. Add each login's
+   export the same way.
+3. Tick the **cards** whose statements are in the plan. Each card shows what was spent on it and
+   when; a reissued card has a new number, so match the dates. Orders on other cards are left out.
+   Items with no card (mostly digital orders) are always kept.
+4. Leave **Set aside the bank's Amazon charges** ticked and **Save**. That adds:
+   - an `Amazon` source (`kind: amazon`) that reads the exports; Amazon's department is its bank
+     category;
+   - an `Amazon (itemized)` category with `kind: ignore`;
+   - one rule per bank or card source, at the top, moving the bank's Amazon rows into it, so
+     nothing is counted twice. Prime membership and AWS stay on the bank side (and out of the
+     items).
+5. Sort the items in **Settings › Categorize** with rules on `source: Amazon`: product names first
+   (`matches: 'vitamin|supplement'`), then Amazon's department (`field: category`), then one
+   catch-all (`field: source, equals: Amazon`) last.
+
+The Amazon card in Data sources compares the itemized total with the bank's Amazon total. A few
+percent off is normal (ship dates vs posting dates, gift-card balances); a big gap usually means a
+card is missing, or one that isn't in the plan is ticked. `financial_plan amazon` shows the same
+check month by month.
+
+What goes in: retail orders (cancelled ones left out, dated by ship date), digital orders (price
+plus tax) and completed refunds (dated when refunded, matched to their order's card and
+department), only for the dates the bank files cover. For a new export, add it again (same name
+replaces the old one) or replace the folder.
+
+In YAML:
+
+```yaml
+sources:
+  - {name: Amazon, kind: amazon, files: data/amazon, cards: ['1234', '5678']}
+```
 
 ## Full example
 
