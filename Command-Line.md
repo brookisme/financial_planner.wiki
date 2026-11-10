@@ -11,6 +11,7 @@ also works). `financial_plan --help` and `financial_plan <command> --help` list 
 - [validate](#validate)
 - [inspect-csv](#inspect-csv)
 - [categorize](#categorize)
+- [amazon](#amazon)
 - [export](#export)
 - [import](#import)
 - [uninstall](#uninstall)
@@ -81,6 +82,20 @@ financial_plan categorize [DIR] [--unmatched]
 
 Prints each category's kind, average, lowest and highest month. `--unmatched` also lists every
 transaction no rule matched (it fell to the default category), which is handy for writing rules.
+
+## amazon
+
+Check an Amazon data export against the bank's Amazon charges, or print what to add to use it.
+
+```bash
+financial_plan amazon [DIR] [--exports FOLDER ...] [--cards 1234,5678] [--csv FILE]
+```
+
+Reads the plan's Amazon source (or `data/amazon/`, or `--exports`) and prints totals per card over
+the dates the bank files cover. Until the plan has an Amazon source and the bank rules, it prints
+the YAML to add (the same thing **Settings › Data sources › + Add Amazon export** does); after
+that it prints bank vs itemized totals per month. `--csv` also writes the items to a CSV to look
+through. See [Data Sources › Amazon orders](Data-Sources#amazon-orders).
 
 ## export
 
