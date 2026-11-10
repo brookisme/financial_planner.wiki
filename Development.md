@@ -112,14 +112,16 @@ Never commit real data. `.gitignore` refuses CSVs outside the demo and test fixt
 ## Screenshots
 
 Take wiki screenshots from the **demo plan only** (never a real plan), in light mode, then give them
-rounded corners and a thin border so they stand out on the page:
+some room around the edges, a gray border and rounded corners so they stand out on light and dark
+pages:
 
 ```bash
 python scripts/frame_screenshots.py ../financial_planner.wiki/assets/*.png \
   --skip app-icon.png menu-bar-icon.png
 ```
 
-Images that are already framed are left alone, so it's safe to run on the whole folder.
+Images that are already framed are left alone, so it's safe to run on the whole folder. Frame
+the new screenshots as taken; framing an already framed one would add a second frame.
 
 ## Code style
 
