@@ -20,6 +20,7 @@ and [`src/financial_planner/summary.py`](https://github.com/brookisme/financial_
   - [Social Security](#social-security)
   - [Saved by retirement](#saved-by-retirement)
   - [Totals and the gap](#totals-and-the-gap)
+- [Property](#property)
 - [Spending over time](#spending-over-time)
 - [Income over time](#income-over-time)
 - [Today's dollars vs. with inflation](#todays-dollars-vs-with-inflation)
@@ -91,7 +92,8 @@ vs budget (spending)     = (Σ regular + Σ annual-kind categories − ticked pl
 1-time and emergency categories and savings transfers are left out of "vs budget": a budget has no
 line for them. The daily view compares that month's total with the budget for one month. The
 summary rows' over / under compares the Actuals' spending + annual expenses (over the period
-selected on the chart) with the budget's.
+selected on the chart) with the budget's. Property "Replace …" set-asides are left out of
+the budget side (money put aside, not spent).
 
 ## Compound growth
 
@@ -193,6 +195,30 @@ Year by year (Spending Over Time), each partner's pay stops in their own first r
 their pensions, accounts and (once claimed) Social Security start; investments, the savings account
 and "other income" switch over when everyone has retired.
 
+## Property
+
+Values are in dollars of each year; `t` is years from today.
+
+```
+loan: r = rate ÷ 12, P = payment, B = balance today
+  months to pay off  = ⌈ −ln(1 − r·B ÷ P) ÷ ln(1 + r) ⌉        (B ÷ P at 0%)
+  owed after m months = B·(1 + r)^m − P·((1 + r)^m − 1) ÷ r
+  interest still to pay = all remaining payments − B
+value, no lifetime:  value × (1 + change)^t
+value, lifetime:     value × (end value ÷ value)^(t ÷ years left)   (straight line to 0 if the
+                     end value is 0), then each replacement starts at its cost:
+                     today's price × (1 + inflation)^t, or the actual price given (later ones
+                     grow by inflation from there)
+equity = value − owed
+replacement set-aside (an annual expense) = (cost in today's dollars − end value) ÷ lifetime,
+                     per year (an actual price is divided by (1 + inflation)^years left)
+```
+
+A loan with a category: in the payoff year that category drops by the payment × the share of the
+year after the payoff, and by the whole payment after that (in Spending over time and Retirement's
+projected spending). Rent counts as take-home income before retiring and as retirement income
+(taxed at the retirement rate) after.
+
 ## Spending over time
 
 For calendar year `y` (using mid-year, `y + 0.5`):
@@ -200,7 +226,7 @@ For calendar year `y` (using mid-year, `y + 0.5`):
 ```
 children home  = children whose graduation (year + month/12) is later than y + 0.5
 share gone     = (all children − children home) ÷ all children      (0 with no children)
-category       = planned × max(0, 1 + share gone × kids-gone %)
+category       = max(0, planned − loan payments already paid off) × max(0, 1 + share gone × kids-gone %)
                  × max(0, 1 + retired %)          (once retired)
 living         = Σ categories − ticked credits (only those marked in_retirement once retired)
 spending       = living + annual expenses + health insurance (once retired)
@@ -212,7 +238,7 @@ savings        = that year's contributions from the month-by-month balances (529
 ## Income over time
 
 ```
-before retirement: Σ take-home × (1 + raise)^(y − today's year) + other income
+before retirement: Σ take-home × (1 + raise)^(y − today's year) + other income + rent
 after retirement:  retirement income after tax, adding each Social Security benefit from its start year
 ```
 
