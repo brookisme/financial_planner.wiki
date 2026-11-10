@@ -11,6 +11,7 @@ How the code is organized and how to work on it.
 - [Frontend](#frontend)
 - [Tests](#tests)
 - [Demo data](#demo-data)
+- [Screenshots](#screenshots)
 - [Code style](#code-style)
 - [Releasing](#releasing)
 
@@ -44,7 +45,7 @@ web/
   src/main.ts      loading and routing
   test/            vitest tests for model.ts
 examples/demo/     fictional demo plan
-scripts/           make_demo_data.py
+scripts/           make_demo_data.py, frame_screenshots.py
 tests/             pytest
 ```
 
@@ -107,6 +108,18 @@ pixi run -e dev demo-data
 ```
 
 Never commit real data. `.gitignore` refuses CSVs outside the demo and test fixtures.
+
+## Screenshots
+
+Take wiki screenshots from the **demo plan only** (never a real plan), in light mode, then give them
+rounded corners and a thin border so they stand out on the page:
+
+```bash
+python scripts/frame_screenshots.py ../financial_planner.wiki/assets/*.png \
+  --skip app-icon.png menu-bar-icon.png
+```
+
+Images that are already framed are left alone, so it's safe to run on the whole folder.
 
 ## Code style
 
