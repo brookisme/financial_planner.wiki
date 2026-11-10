@@ -272,10 +272,12 @@ For college presets, `inflation_pct` means college-cost growth.
 | Field | Default | Meaning |
 |---|---|---|
 | `name` | (required) | Label. |
-| `files` | (required) | File name(s) or glob(s), relative to the plan folder. String or list. |
-| `date.column` | (required) | Date column. |
+| `kind` | `csv` | `csv` (a bank or card export) or `amazon` (an Amazon data export, see [Amazon orders](Data-Sources#amazon-orders)). |
+| `files` | (required) | File name(s) or glob(s), relative to the plan folder. String or list. For `amazon`: the export folder(s), e.g. `data/amazon`. |
+| `cards` | `[]` | `amazon` only: card endings whose statements are in the plan; orders on other cards are left out. Empty: every card. |
+| `date.column` | (required for `csv`) | Date column. |
 | `date.format` | detected | `strptime` format, e.g. `'%m/%d/%Y'`. |
-| `description` | (required) | Column or list of columns (joined with a space). |
+| `description` | (required for `csv`) | Column or list of columns (joined with a space). |
 | `amount.column` | | A single signed amount column… |
 | `amount.outflow` | `negative` | …where money out is `negative` or `positive`. |
 | `amount.debit` / `amount.credit` | | …or separate money-out / money-in columns. |
