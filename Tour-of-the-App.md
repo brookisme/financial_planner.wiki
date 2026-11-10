@@ -20,7 +20,8 @@ From top to bottom:
 2. **Summary rows**: the Actuals for the period selected on the Spending chart, plus any budgets you choose to show.
 3. **Spending**: what your transactions show (actuals).
 4. A divider, then **Budgeting**: your plan, saved as budgets.
-5. **College 529s** (only if you have children), **Retirement**, **Spending over time**.
+5. **College 529s** (only if you have children), **Property** (only if you have any),
+   **Retirement**, **Spending over time**.
 
 ## The header
 
@@ -65,6 +66,7 @@ Annual costs are averaged over that period too, so a short period can miss a yea
 | Spending | [Spending](Spending) |
 | Budgeting (and budgets) | [Budgeting](Budgeting) |
 | College 529s | [College 529s](College-529s) |
+| Property | [Property](Property) |
 | Retirement | [Retirement](Retirement) |
 | Spending over time | [Spending Over Time](Spending-Over-Time) |
 
