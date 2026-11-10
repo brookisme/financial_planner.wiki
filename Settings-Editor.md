@@ -9,6 +9,7 @@ written.
 - [How saving works](#how-saving-works)
 - [Household](#household)
 - [Savings & income](#savings--income)
+- [Property](#property)
 - [Assumptions](#assumptions)
 - [Data sources](#data-sources)
 - [Categories](#categories)
@@ -43,7 +44,7 @@ written.
 | Social Security at 67 | Monthly, from the Social Security statement. |
 | Claims Social Security at | "When retiring (62+)" or 62–70. |
 | **Pensions** (+ Add pension) | Name; **estimates by age** as `55: 900, 60: 2800, 65: 5800`; or a flat monthly amount; optional years of service today. |
-| **Retirement accounts** (+ Add account) | Name, balance today, added per month. |
+| **Retirement accounts** (+ Add account) | Name, balance today, **pre-tax** (out of pay) or not, your contribution ($ per month, % of what is left or the rest) and what the **employer adds per month**. Change the contribution per budget in [Budgeting › Savings](Budgeting#savings). |
 
 **Children**: one card per child. **+ Add child**:
 
@@ -58,7 +59,8 @@ written.
 
 ## Savings & income
 
-- **Other take-home income per month** (rental income, side work…).
+- **Other take-home income per month** (side work…; rent from a rental goes on the rental in
+  [Property](#property)).
 - **Savings**: name, type (savings account or emergency fund), balance today, an optional **max
   balance** and the investment that gets contributions past it, yearly interest, the
   contribution, and **Stops at retirement**.
@@ -70,6 +72,14 @@ written.
   in [Budgeting › Savings](Budgeting#savings).
 
 Click **Save**.
+
+## Property
+
+One card per home, car, rental or other thing you own, with **+ Add property**: name, type, worth
+today and its yearly change; an optional **loan** (owed today, interest rate, payment per month and
+the category the payment is paid from); an optional **lifetime** (lifetime, age today, worth at the
+end, price of a new one, and whether to replace it); and **rent** for a rental. A payment that
+doesn't cover the interest is refused. Click **Save**. Details: [Property](Property).
 
 ## Assumptions
 
