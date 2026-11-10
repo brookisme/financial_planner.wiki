@@ -11,6 +11,7 @@
 - [Spending](Spending)
 - [Budgeting](Budgeting)
 - [College 529s](College-529s)
+- [Property](Property)
 - [Retirement](Retirement)
 - [Spending Over Time](Spending-Over-Time)
 - [Sharing](Sharing)
