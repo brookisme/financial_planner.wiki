@@ -90,8 +90,8 @@ vs budget (spending)     = (Σ regular + Σ annual-kind categories − ticked pl
 
 1-time and emergency categories and savings transfers are left out of "vs budget": a budget has no
 line for them. The daily view compares that month's total with the budget for one month. The
-summary rows' over / under compares the actual last 12 months' spending + annual expenses with the
-budget's.
+summary rows' over / under compares the Actuals' spending + annual expenses (over the period
+selected on the chart) with the budget's.
 
 ## Compound growth
 
